@@ -1,0 +1,2977 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Trainer — ES Teler Sultan | Exodrinks Indonesia</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- SheetJS (Excel Import / Export) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <style>
+    :root {
+      --exo-primary: #43135A;
+      --exo-dark: #2a093b;
+      --exo-light: #6a248c;
+      --exo-soft: #f6eefb;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f5fb;
+      color: #1e1028;
+    }
+    .exo-gradient {
+      background: linear-gradient(135deg, #2a093b 0%, #43135A 55%, #6a248c 100%);
+    }
+    .exo-card {
+      background: #ffffff;
+      border: 1px solid #eadcf4;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px -4px rgba(67, 19, 90, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .exo-card:hover {
+      box-shadow: 0 10px 26px -6px rgba(67, 19, 90, 0.12);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeSlideUp 0.28s ease-out forwards;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f3eaf8; }
+    ::-webkit-scrollbar-thumb { background: #c5a3d9; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #43135A; }
+
+    /* Print A4 Setup */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      main { padding: 0 !important; max-width: 100% !important; }
+      .exo-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row overflow-x-hidden">
+
+  <!-- Mobile Overlay -->
+  <div id="sidebar-overlay" onclick="toggleSidebar()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40 hidden lg:hidden"></div>
+
+  <!-- ===================================================================== -->
+  <!-- SIDEBAR NAVIGATION                                                    -->
+  <!-- ===================================================================== -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-72 exo-gradient text-white flex flex-col shrink-0 -translate-x-full lg:translate-x-0 transition-transform duration-300 shadow-2xl no-print">
+    <!-- Brand Logo Header -->
+    <div class="p-5 border-b border-white/15 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="bg-white rounded-2xl px-3 py-2 shadow-md">
+          <!-- Custom SVG Logo EXO drinks -->
+          <svg class="h-10 w-auto" viewBox="0 0 215 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="EXO drinks Logo">
+            <path d="M12 16 H52 V21 H26 V32 H48 V37 H26 V49 H53 V54 H12 Z" fill="#43135A"/>
+            <path d="M57 16 H70 L81 31 L92 16 H99 L85 35 L100 54 H87 L76 39 L65 54 H58 L72 35 Z" fill="#43135A"/>
+            <circle cx="123" cy="35" r="19" stroke="#43135A" stroke-width="2.5" fill="none"/>
+            <path d="M123 16 A19 19 0 0 0 123 54 Z" fill="#43135A"/>
+            <path d="M29 62 H34 V95 H29 A13 13 0 0 1 29 69 Z" fill="#43135A"/>
+            <path d="M44 71 H49 V76 C51 72 54 70 59 70 V75 C53 75 49 78 49 84 V95 H44 Z" fill="#43135A"/>
+            <rect x="65" y="71" width="5" height="24" fill="#43135A"/>
+            <circle cx="67.5" cy="64" r="2.8" fill="#43135A"/>
+            <path d="M78 71 H83 V75 C85 72 88 70 92 70 C98 70 101 74 101 81 V95 H96 V81 C96 77 94 74 90 74 C86 74 83 77 83 82 V95 H78 Z" fill="#43135A"/>
+            <path d="M109 59 H114 V81 L125 71 H131 L120 81 L132 95 H125 L114 82 V95 H109 Z" fill="#43135A"/>
+            <path d="M148 74 C145 73 141 73 141 76 C141 79 152 80 152 88 C152 93 147 96 141 96 C137 96 134 95 133 93 L135 89 C137 91 139 92 142 92 C145 92 147 90 147 88 C147 84 136 83 136 76 C136 71 141 69 146 69 C149 69 151 70 152 71 Z" fill="#43135A"/>
+            <!-- Cup & Straw Icon -->
+            <path d="M166 15 L178 13 L180 24" stroke="#43135A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M164 36 C164 25 196 25 196 36 Z" stroke="#43135A" stroke-width="2.6" fill="none"/>
+            <path d="M161 44 L199 44 L193 88 C192 94 186 98 180 98 C174 98 168 94 167 88 Z" stroke="#43135A" stroke-width="2.8" fill="none"/>
+            <path d="M166 66 C173 62 181 71 194 65 L192 87 C191 92 186 95 180 95 C174 95 169 92 168 87 Z" fill="#43135A"/>
+            <circle cx="176" cy="76" r="2.2" fill="#FFFFFF"/>
+            <circle cx="184" cy="82" r="1.8" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <span class="text-[10px] font-bold tracking-widest uppercase text-purple-200 block">ES TELER SULTAN</span>
+          <h1 class="text-sm font-extrabold tracking-tight text-white leading-snug">Trainer Portal</h1>
+          <div class="flex items-center gap-1.5 mt-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="live-clock" class="text-[10px] font-medium text-purple-200">WITA • Aktif</span>
+          </div>
+        </div>
+      </div>
+      <button onclick="toggleSidebar()" class="lg:hidden p-1.5 rounded-lg bg-white/10 text-white hover:bg-white/20 cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Navigation List (11 Items: Overview + 10 Modules) -->
+    <nav id="sidebar-nav" class="flex-1 overflow-y-auto px-3 py-4 space-y-1">
+      <!-- Rendered via JS -->
+    </nav>
+
+    <!-- Sidebar Quick Master Actions -->
+    <div class="p-4 border-t border-white/15 space-y-2 bg-black/15">
+      <div class="flex items-center justify-between text-[11px] text-purple-200 px-1 mb-1">
+        <span>Master Data Terdaftar</span>
+        <span id="sidebar-outlet-badge" class="font-bold text-white bg-white/15 px-2 py-0.5 rounded-full">0 Outlet</span>
+      </div>
+      <button onclick="openOutletManagerModal()" class="w-full py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white flex items-center justify-center gap-2 transition cursor-pointer">
+        <i data-lucide="store" class="w-3.5 h-3.5 text-purple-200"></i>
+        + Kelola Outlet & Kode
+      </button>
+      <button onclick="openEmployeeManagerModal()" class="w-full py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white flex items-center justify-center gap-2 transition cursor-pointer">
+        <i data-lucide="user-plus" class="w-3.5 h-3.5 text-purple-200"></i>
+        + Kelola Karyawan
+      </button>
+      <button onclick="confirmClearAllData()" class="w-full py-2 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-xs font-semibold text-rose-200 flex items-center justify-center gap-2 transition cursor-pointer">
+        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+        Kosongkan Semua Data
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN WORKSPACE                                                        -->
+  <!-- ===================================================================== -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-purple-100 shadow-xs no-print">
+      <!-- Tier 1: Title & Primary Actions -->
+      <div class="px-4 lg:px-8 pt-3.5 pb-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleSidebar()" class="lg:hidden p-2.5 rounded-xl bg-purple-50 text-[#43135A] hover:bg-purple-100 transition cursor-pointer" aria-label="Buka Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="module-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#f5ebfa] text-[#43135A] border border-purple-200/70">OVERVIEW</span>
+              <span class="text-xs text-slate-400 hidden sm:inline">• ES Teler Sultan — Exodrinks Indonesia</span>
+            </div>
+            <h2 id="page-title" class="text-lg sm:text-xl font-extrabold text-[#2a093b] tracking-tight mt-0.5">Ringkasan Eksekutif</h2>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openOutletManagerModal()" class="px-3 py-2 rounded-xl bg-[#f9f5fb] hover:bg-purple-100/80 border border-[#e3cef0] text-xs font-bold text-[#43135A] flex items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="store" class="w-4 h-4 text-[#6a248c]"></i>
+            <span>+ Outlet</span>
+          </button>
+          <button onclick="openEmployeeManagerModal()" class="px-3 py-2 rounded-xl bg-[#f9f5fb] hover:bg-purple-100/80 border border-[#e3cef0] text-xs font-bold text-[#43135A] flex items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="user-plus" class="w-4 h-4 text-[#6a248c]"></i>
+            <span>+ Karyawan</span>
+          </button>
+          <button onclick="openExcelHubModal()" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition cursor-pointer">
+            <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Import / Export</span>
+          </button>
+          <button onclick="window.print()" class="px-3 py-2 rounded-xl bg-white hover:bg-purple-50 border border-slate-200 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition cursor-pointer">
+            <i data-lucide="printer" class="w-4 h-4 text-[#43135A]"></i>
+            <span class="hidden md:inline">Cetak A4</span>
+          </button>
+          <button id="primary-action-btn" onclick="triggerPrimaryAction()" class="px-3.5 py-2 rounded-xl exo-gradient hover:opacity-95 text-white text-xs font-bold flex items-center gap-1.5 shadow-md shadow-purple-900/20 transition cursor-pointer">
+            <i data-lucide="plus-circle" class="w-4 h-4 text-purple-200"></i>
+            <span id="primary-action-label">Tambah Data</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tier 2: Global Filter Bar (Search, Date, Month, Region, Outlet) -->
+      <div class="px-4 lg:px-8 py-2 bg-[#faf6fc] border-t border-purple-100/70 flex flex-wrap items-center gap-2">
+        <div class="relative flex-1 min-w-[180px] sm:max-w-[240px]">
+          <i data-lucide="search" class="w-3.5 h-3.5 text-[#7e37a3] absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="global-search" type="text" oninput="handleGlobalSearch(this.value)" placeholder="Cari nama, kode outlet, keterangan..." class="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-[#e3cef0] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#6a248c] text-slate-700" />
+        </div>
+
+        <div class="relative flex items-center">
+          <input id="global-date" type="date" onchange="handleGlobalDate(this.value)" title="Filter per Tanggal" class="px-2.5 py-1.5 text-xs font-semibold bg-white border border-[#e3cef0] rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#6a248c] cursor-pointer" />
+          <button id="clear-date-btn" type="button" onclick="clearGlobalDate()" class="hidden ml-1 px-2 py-1 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200 text-[11px] font-bold cursor-pointer" title="Reset Tanggal">×</button>
+        </div>
+
+        <select id="global-month" onchange="handleGlobalMonth(this.value)" title="Periode Bulan" class="px-3 py-1.5 text-xs font-semibold bg-white border border-[#e3cef0] rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#6a248c] cursor-pointer">
+          <option value="Januari" selected>Januari</option>
+          <option value="Februari">Februari</option>
+          <option value="Maret">Maret</option>
+          <option value="April">April</option>
+          <option value="Mei">Mei</option>
+          <option value="Juni">Juni</option>
+          <option value="Juli">Juli</option>
+          <option value="Agustus">Agustus</option>
+          <option value="September">September</option>
+          <option value="Oktober">Oktober</option>
+          <option value="November">November</option>
+          <option value="Desember">Desember</option>
+        </select>
+
+        <select id="global-region" onchange="handleGlobalRegion(this.value)" title="Filter Region" class="px-2.5 py-1.5 text-xs font-semibold bg-white border border-[#e3cef0] rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#6a248c] cursor-pointer">
+          <option value="ALL">Semua Region</option>
+          <option value="South East">South East</option>
+          <option value="North West">North West</option>
+        </select>
+
+        <select id="global-outlet" onchange="handleGlobalOutlet(this.value)" title="Filter Outlet" class="px-2.5 py-1.5 text-xs font-semibold bg-white border border-[#e3cef0] rounded-xl text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#6a248c] cursor-pointer">
+          <option value="ALL">Semua Outlet (0)</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- Dynamic Module Container -->
+    <main id="module-container" class="flex-1 p-4 lg:p-8 max-w-[1600px] w-full mx-auto space-y-6">
+      <!-- Rendered dynamically by JS -->
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL BACKDROP                                                        -->
+  <!-- ===================================================================== -->
+  <div id="modal-backdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4" onclick="if(event.target===this) closeModal()">
+    <div id="modal-box" class="bg-white rounded-2xl shadow-2xl border border-purple-100 w-full max-w-xl max-h-[90vh] overflow-y-auto animate-fade-in">
+      <!-- Modal content injected here -->
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT (CLEAN, MODULAR & EASY TO EDIT ON GITHUB)      -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. KONFIGURASI DASAR & PENYIMPANAN LOKAL (EDITABLE DI GITHUB)
+    // =========================================================================
+    const STORAGE_KEY = 'exodrinks_trainer_github_v1';
+    const ALL_MONTHS = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+
+    const MODULES_CONFIG = [
+      { id: 0, code: 'OVERVIEW', title: 'Ringkasan Eksekutif', icon: 'layout-dashboard', actionLabel: 'Tambah Jadwal' },
+      { id: 1, code: 'MODUL 01', title: 'Selisih Kasir Exocore', icon: 'alert-triangle', actionLabel: 'Catat Selisih' },
+      { id: 2, code: 'MODUL 02', title: 'Data Karyawan OJT', icon: 'users', actionLabel: 'Tambah OJT' },
+      { id: 3, code: 'MODUL 03', title: 'Rekap Daily Checklist', icon: 'check-square', actionLabel: 'Tambah Outlet' },
+      { id: 4, code: 'MODUL 04', title: 'Schedule Trainer', icon: 'calendar', actionLabel: 'Tambah Jadwal' },
+      { id: 5, code: 'MODUL 05', title: 'Visit Outlet', icon: 'map-pin', actionLabel: 'Log Visit' },
+      { id: 6, code: 'MODUL 06', title: 'Jadwal Refresh Training', icon: 'refresh-cw', actionLabel: 'Tambah Refresh' },
+      { id: 7, code: 'MODUL 07', title: 'Meeting & Notulensi', icon: 'message-square', actionLabel: 'Tambah Meeting' },
+      { id: 8, code: 'MODUL 08', title: 'Day-to-Day Kegiatan', icon: 'clipboard-list', actionLabel: 'Tambah Tugas' },
+      { id: 9, code: 'MODUL 09', title: 'KPI OJT (Probation)', icon: 'award', actionLabel: 'Nilai KPI OJT' },
+      { id: 10, code: 'MODUL 10', title: 'KPI Crewstore', icon: 'bar-chart-3', actionLabel: 'Nilai Crewstore' }
+    ];
+
+    const DEFAULT_SCHEDULE_CATEGORIES = [
+      'In-Class Training',
+      'Zoom / Online Training',
+      'Visit & Audit Outlet',
+      'Refresh Training',
+      'Evaluasi OJT',
+      'Internal Meeting'
+    ];
+
+    // Daftar Master Outlet (Kosong secara default — siap diisi)
+    const BALI_OUTLETS = [];
+
+    // Struktur Data Utama (Kosong secara default — siap diisi)
+    const DEFAULT_DATA = {
+      outlets: [],
+      scheduleCategories: [...DEFAULT_SCHEDULE_CATEGORIES],
+      exocoreCases: [],
+      exocoreBatches: [],
+      ojtList: [],
+      dailyChecklist: [],
+      scheduleTrainer: [],
+      visitOutlet: [],
+      refreshTraining: [],
+      meetings: [],
+      dayToDay: [],
+      kpiOjt: [],
+      kpiCrewstore: []
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA)), parsed);
+          if (Array.isArray(merged.outlets)) {
+            BALI_OUTLETS.length = 0;
+            merged.outlets.forEach(o => BALI_OUTLETS.push(o));
+          }
+          if (!Array.isArray(merged.scheduleCategories) || merged.scheduleCategories.length === 0) {
+            merged.scheduleCategories = [...DEFAULT_SCHEDULE_CATEGORIES];
+          }
+          return merged;
+        }
+      } catch (err) {
+        console.warn('Gagal membaca localStorage:', err);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveData() {
+      try {
+        appData.outlets = [...BALI_OUTLETS];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (err) {
+        console.warn('Gagal menyimpan localStorage:', err);
+      }
+    }
+
+    // =========================================================================
+    // 2. STATE APLIKASI & HELPER FILTER GLOBAL
+    // =========================================================================
+    let appData = loadData();
+    let currentModule = 0;
+    let globalSearchQuery = '';
+    let globalDateFilter = '';
+    let globalMonthFilter = 'Januari';
+    let globalRegionFilter = 'ALL';
+    let globalOutletFilter = 'ALL';
+    let activeCharts = [];
+
+    function destroyCharts() {
+      activeCharts.forEach(ch => {
+        try { ch.destroy(); } catch (e) {}
+      });
+      activeCharts = [];
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getOutletInfo(code) {
+      if (!code) return { code: '-', name: '-', region: 'South East' };
+      const found = BALI_OUTLETS.find(o => o.code.toUpperCase() === code.toUpperCase());
+      return found || { code: code.toUpperCase(), name: code.toUpperCase(), region: 'South East' };
+    }
+
+    function getMonthFromDateStr(dateStr) {
+      if (!dateStr) return '';
+      if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+        const mIdx = parseInt(dateStr.split('-')[1], 10) - 1;
+        return ALL_MONTHS[mIdx] || '';
+      }
+      const lower = dateStr.toLowerCase();
+      for (const m of ALL_MONTHS) {
+        if (lower.includes(m.toLowerCase())) return m;
+      }
+      return '';
+    }
+
+    function matchesGlobalFilters({ text = '', date = '', month = '', outlet = '', region = '' }) {
+      const q = globalSearchQuery.toLowerCase();
+      if (q && !String(text).toLowerCase().includes(q)) return false;
+
+      if (globalDateFilter && date) {
+        if (date !== globalDateFilter) return false;
+      } else if (globalDateFilter && !date) {
+        return false;
+      }
+
+      if (month && globalMonthFilter && month !== globalMonthFilter) {
+        return false;
+      }
+
+      const resolvedRegion = region || (outlet ? getOutletInfo(outlet).region : '');
+      if (globalRegionFilter !== 'ALL' && resolvedRegion && resolvedRegion !== globalRegionFilter) {
+        return false;
+      }
+
+      if (globalOutletFilter !== 'ALL' && outlet && outlet.toUpperCase() !== globalOutletFilter.toUpperCase()) {
+        return false;
+      }
+
+      return true;
+    }
+
+    function populateGlobalOutletDropdown() {
+      const sel = document.getElementById('global-outlet');
+      if (sel) {
+        const prev = sel.value || globalOutletFilter || 'ALL';
+        sel.innerHTML = `<option value="ALL">Semua Outlet (${BALI_OUTLETS.length})</option>` +
+          BALI_OUTLETS.map(o => `<option value="${escapeHtml(o.code)}">${escapeHtml(o.code)} — ${escapeHtml(o.name)}</option>`).join('');
+        if ([...sel.options].some(opt => opt.value === prev)) {
+          sel.value = prev;
+        } else {
+          sel.value = 'ALL';
+          globalOutletFilter = 'ALL';
+        }
+      }
+      const badge = document.getElementById('sidebar-outlet-badge');
+      if (badge) badge.textContent = `${BALI_OUTLETS.length} Outlet`;
+    }
+
+    function handleGlobalSearch(val) {
+      globalSearchQuery = (val || '').trim();
+      renderCurrentModule();
+    }
+
+    function handleGlobalDate(val) {
+      globalDateFilter = val || '';
+      const clearBtn = document.getElementById('clear-date-btn');
+      if (clearBtn) {
+        if (globalDateFilter) {
+          clearBtn.classList.remove('hidden');
+          const m = getMonthFromDateStr(globalDateFilter);
+          if (m) {
+            globalMonthFilter = m;
+            const mSel = document.getElementById('global-month');
+            if (mSel) mSel.value = m;
+          }
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+      }
+      renderCurrentModule();
+    }
+
+    function clearGlobalDate() {
+      globalDateFilter = '';
+      const dInp = document.getElementById('global-date');
+      if (dInp) dInp.value = '';
+      const clearBtn = document.getElementById('clear-date-btn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+      renderCurrentModule();
+    }
+
+    function handleGlobalMonth(val) {
+      globalMonthFilter = val || 'Januari';
+      renderCurrentModule();
+    }
+
+    function handleGlobalRegion(val) {
+      globalRegionFilter = val || 'ALL';
+      renderCurrentModule();
+    }
+
+    function handleGlobalOutlet(val) {
+      globalOutletFilter = val || 'ALL';
+      renderCurrentModule();
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      el.className = 'bg-[#2a093b] text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border border-[#6a248c] flex items-center gap-2.5 animate-fade-in';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-purple-300"></span><span>${escapeHtml(msg)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function openModal(htmlContent) {
+      const backdrop = document.getElementById('modal-backdrop');
+      const box = document.getElementById('modal-box');
+      if (!backdrop || !box) return;
+      box.innerHTML = htmlContent;
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeModal() {
+      const backdrop = document.getElementById('modal-backdrop');
+      if (!backdrop) return;
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+    }
+
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('sidebar-overlay');
+      if (!sb || !ov) return;
+      sb.classList.toggle('-translate-x-full');
+      ov.classList.toggle('hidden');
+    }
+
+    function updateLiveClock() {
+      const el = document.getElementById('live-clock');
+      if (!el) return;
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+      el.textContent = `${timeStr} WITA • Aktif`;
+    }
+
+    // =========================================================================
+    // 3. NAVIGASI SIDEBAR & ROUTING MODUL
+    // =========================================================================
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      if (!nav) return;
+      nav.innerHTML = MODULES_CONFIG.map(m => {
+        const active = m.id === currentModule;
+        return `
+          <button onclick="selectModule(${m.id})" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left text-xs font-semibold transition cursor-pointer ${
+            active
+              ? 'bg-white text-[#43135A] shadow-md font-bold'
+              : 'text-purple-100 hover:bg-white/10 hover:text-white'
+          }">
+            <i data-lucide="${m.icon}" class="w-4 h-4 shrink-0 ${active ? 'text-[#43135A]' : 'text-purple-200'}"></i>
+            <span class="truncate">${m.id === 0 ? m.title : `${m.id}. ${m.title}`}</span>
+          </button>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function selectModule(id) {
+      currentModule = id;
+      const cfg = MODULES_CONFIG.find(m => m.id === id) || MODULES_CONFIG[0];
+      const badge = document.getElementById('module-badge');
+      const title = document.getElementById('page-title');
+      const actLabel = document.getElementById('primary-action-label');
+
+      if (badge) badge.textContent = cfg.code;
+      if (title) title.textContent = cfg.id === 0 ? cfg.title : `${cfg.id}. ${cfg.title}`;
+      if (actLabel) actLabel.textContent = cfg.actionLabel;
+
+      renderSidebar();
+      renderCurrentModule();
+
+      // Tutup sidebar di mobile setelah memilih menu
+      const sb = document.getElementById('sidebar');
+      const ov = document.getElementById('sidebar-overlay');
+      if (sb && !sb.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+        sb.classList.add('-translate-x-full');
+        if (ov) ov.classList.add('hidden');
+      }
+    }
+
+    function triggerPrimaryAction() {
+      switch (currentModule) {
+        case 0: openScheduleModal(); break;
+        case 1: openExocoreCaseModal(); break;
+        case 2: openOjtModal(); break;
+        case 3: openOutletManagerModal(); break;
+        case 4: openScheduleModal(); break;
+        case 5: openVisitModal(); break;
+        case 6: openRefreshModal(); break;
+        case 7: openMeetingModal(); break;
+        case 8: openTaskModal(); break;
+        case 9: openKpiOjtModal(); break;
+        case 10: openKpiCrewModal(); break;
+        default: openScheduleModal();
+      }
+    }
+
+    function renderCurrentModule() {
+      destroyCharts();
+      const container = document.getElementById('module-container');
+      if (!container) return;
+
+      switch (currentModule) {
+        case 0: renderOverview(container); break;
+        case 1: renderExocoreModule(container); break;
+        case 2: renderOjtModule(container); break;
+        case 3: renderDailyChecklistModule(container); break;
+        case 4: renderScheduleModule(container); break;
+        case 5: renderVisitModule(container); break;
+        case 6: renderRefreshModule(container); break;
+        case 7: renderMeetingModule(container); break;
+        case 8: renderDayToDayModule(container); break;
+        case 9: renderKpiOjtModule(container); break;
+        case 10: renderKpiCrewModule(container); break;
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 4. MASTER OUTLET & KARYAWAN (TAMBAH / EDIT / HAPUS)
+    // =========================================================================
+    function openOutletManagerModal(editCode = '') {
+      const target = editCode ? BALI_OUTLETS.find(o => o.code === editCode) : null;
+      const chkRecord = target ? appData.dailyChecklist.find(d => d.outlet === target.code) : null;
+      const currentStatus = chkRecord && chkRecord.months ? (chkRecord.months[globalMonthFilter] || '') : '';
+      const currentReason = chkRecord ? (chkRecord.reason || '') : '';
+
+      openModal(`
+        <div class="exo-gradient px-6 py-4 text-white flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="store" class="w-5 h-5 text-purple-200"></i>
+            <h3 class="font-bold text-base">${target ? `Edit Outlet (${escapeHtml(target.code)})` : 'Tambah & Kelola Data Outlet'}</h3>
+          </div>
+          <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form onsubmit="saveOutletForm(event, '${escapeHtml(editCode)}')" class="p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kode Outlet *</label>
+              <input id="inp-outlet-code" type="text" required maxlength="8" value="${target ? escapeHtml(target.code) : ''}" placeholder="Contoh: SST / KUT / UBD" class="w-full px-3 py-2 text-xs uppercase border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#43135A] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Region *</label>
+              <select id="inp-outlet-region" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#43135A] focus:outline-none">
+                <option value="South East" ${target && target.region === 'South East' ? 'selected' : ''}>South East</option>
+                <option value="North West" ${target && target.region === 'North West' ? 'selected' : ''}>North West</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Outlet *</label>
+            <input id="inp-outlet-name" type="text" required value="${target ? escapeHtml(target.name) : ''}" placeholder="Contoh: Sesetan / Kuta / Ubud" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#43135A] focus:outline-none" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Daily Checklist (${escapeHtml(globalMonthFilter)})</label>
+              <select id="inp-outlet-chk" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#43135A] focus:outline-none">
+                <option value="" ${currentStatus === '' ? 'selected' : ''}>Belum Diisi (-)</option>
+                <option value="YA" ${currentStatus === 'YA' ? 'selected' : ''}>YA (Menjalankan)</option>
+                <option value="TIDAK" ${currentStatus === 'TIDAK' ? 'selected' : ''}>TIDAK</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Reason</label>
+              <input id="inp-outlet-reason" type="text" value="${escapeHtml(currentReason)}" placeholder="Catatan outlet / checklist..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#43135A] focus:outline-none" />
+            </div>
+          </div>
+
+          ${BALI_OUTLETS.length > 0 ? `
+            <div class="pt-2 border-t border-slate-100">
+              <p class="text-[11px] font-bold text-slate-500 mb-2">Daftar Outlet Terdaftar (${BALI_OUTLETS.length}) — Klik untuk Edit / Hapus:</p>
+              <div class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto p-2 bg-[#faf6fc] rounded-xl border border-purple-100">
+                ${BALI_OUTLETS.map(o => `
+                  <div class="inline-flex items-center bg-white border border-purple-200 rounded-lg text-[11px] font-semibold overflow-hidden">
+                    <button type="button" onclick="openOutletManagerModal('${escapeHtml(o.code)}')" class="px-2 py-1 text-[#43135A] hover:bg-purple-50 cursor-pointer" title="Edit ${escapeHtml(o.name)}">
+                      ${escapeHtml(o.code)} (${escapeHtml(o.name)})
+                    </button>
+                    <button type="button" onclick="deleteOutlet('${escapeHtml(o.code)}', true)" class="px-1.5 py-1 text-rose-500 hover:bg-rose-50 border-l border-purple-100 cursor-pointer" title="Hapus Outlet">
+                      ×
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+            ${target ? `
+              <button type="button" onclick="deleteOutlet('${escapeHtml(target.code)}', false)" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold cursor-pointer">
+                Hapus Outlet Ini
+              </button>
+            ` : '<div></div>'}
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">Batal</button>
+              <button type="submit" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold shadow-sm cursor-pointer">Simpan Outlet</button>
+            </div>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveOutletForm(e, oldCode) {
+      e.preventDefault();
+      const code = document.getElementById('inp-outlet-code').value.trim().toUpperCase();
+      const name = document.getElementById('inp-outlet-name').value.trim();
+      const region = document.getElementById('inp-outlet-region').value;
+      const chkVal = document.getElementById('inp-outlet-chk').value;
+      const reason = document.getElementById('inp-outlet-reason').value.trim();
+
+      if (!code || !name) return;
+
+      if (oldCode) {
+        const idx = BALI_OUTLETS.findIndex(o => o.code === oldCode);
+        if (idx !== -1) {
+          BALI_OUTLETS[idx] = { code, name, region };
+        }
+        // Sinkronkan kode outlet di modul lain
+        if (oldCode !== code) {
+          appData.exocoreCases.forEach(c => { if (c.outlet === oldCode) c.outlet = code; });
+          appData.ojtList.forEach(o => { if (o.outlet === oldCode) o.outlet = code; });
+          appData.visitOutlet.forEach(v => { if (v.outlet === oldCode) v.outlet = code; });
+          appData.kpiCrewstore.forEach(k => { if (k.outlet === oldCode) k.outlet = code; });
+        }
+        let chk = appData.dailyChecklist.find(d => d.outlet === oldCode || d.outlet === code);
+        if (!chk) {
+          chk = { outlet: code, months: {}, reason: '' };
+          appData.dailyChecklist.push(chk);
+        }
+        chk.outlet = code;
+        chk.months[globalMonthFilter] = chkVal;
+        chk.reason = reason;
+        showToast(`Outlet ${code} — ${name} berhasil diperbarui!`);
+      } else {
+        const exists = BALI_OUTLETS.find(o => o.code === code);
+        if (exists) {
+          exists.name = name;
+          exists.region = region;
+        } else {
+          BALI_OUTLETS.push({ code, name, region });
+        }
+        let chk = appData.dailyChecklist.find(d => d.outlet === code);
+        if (!chk) {
+          chk = { outlet: code, months: {}, reason: '' };
+          appData.dailyChecklist.push(chk);
+        }
+        chk.months[globalMonthFilter] = chkVal;
+        chk.reason = reason;
+        showToast(`Outlet baru ${code} — ${name} berhasil ditambahkan!`);
+      }
+
+      saveData();
+      populateGlobalOutletDropdown();
+      closeModal();
+      renderCurrentModule();
+    }
+
+    function deleteOutlet(code, reopenModal = false) {
+      const idx = BALI_OUTLETS.findIndex(o => o.code === code);
+      if (idx !== -1) BALI_OUTLETS.splice(idx, 1);
+      appData.dailyChecklist = appData.dailyChecklist.filter(d => d.outlet !== code);
+      saveData();
+      populateGlobalOutletDropdown();
+      showToast(`Outlet ${code} berhasil dihapus.`);
+      if (reopenModal) {
+        openOutletManagerModal();
+      } else {
+        closeModal();
+      }
+      renderCurrentModule();
+    }
+
+    function openEmployeeManagerModal(editType = '', editId = '') {
+      let targetOjt = null;
+      let targetCrew = null;
+      if (editType === 'ojt' && editId) {
+        targetOjt = appData.ojtList.find(x => x.id === editId);
+      } else if (editType === 'crew' && editId) {
+        targetCrew = appData.kpiCrewstore.find(x => x.id === editId);
+      }
+
+      const activeTarget = targetOjt || targetCrew;
+      const selectedRole = targetCrew ? 'crew' : 'ojt';
+      const selectedOutlet = activeTarget ? (activeTarget.outlet || '') : (BALI_OUTLETS[0]?.code || '');
+
+      openModal(`
+        <div class="exo-gradient px-6 py-4 text-white flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <i data-lucide="user-plus" class="w-5 h-5 text-purple-200"></i>
+            <h3 class="font-bold text-base">${activeTarget ? 'Edit Data Karyawan' : 'Tambah & Kelola Karyawan (OJT / Crewstore)'}</h3>
+          </div>
+          <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <form onsubmit="saveEmployeeHubForm(event, '${escapeHtml(editType)}', '${escapeHtml(editId)}')" class="p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Karyawan *</label>
+              <select id="emp-role" ${activeTarget ? 'disabled' : ''} class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#43135A] focus:outline-none">
+                <option value="ojt" ${selectedRole === 'ojt' ? 'selected' : ''}>Karyawan OJT / Probation (Modul 2)</option>
+                <option value="crew" ${selectedRole === 'crew' ? 'selected' : ''}>Crewstore Tetap (Modul 10)</option>
+                ${!activeTarget ? '<option value="both">Keduanya (OJT + Crewstore)</option>' : ''}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Karyawan *</label>
+              <input id="emp-name" type="text" required value="${activeTarget ? escapeHtml(activeTarget.name) : ''}" placeholder="Contoh: Ni Putu Sari" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#43135A] focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-bold text-slate-700">Kode Outlet Penempatan</label>
+              <button type="button" onclick="toggleQuickRenameBox()" class="text-[11px] font-bold text-[#43135A] hover:underline cursor-pointer">
+                + Tambah / Edit Nama Outlet
+              </button>
+            </div>
+            <select id="emp-outlet" onchange="syncQuickRenameFields()" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#43135A] focus:outline-none">
+              <option value="">-- Pilih Outlet (Opsional) --</option>
+              ${BALI_OUTLETS.map(o => `<option value="${escapeHtml(o.code)}" ${selectedOutlet === o.code ? 'selected' : ''}>${escapeHtml(o.code)} — ${escapeHtml(o.name)} (${escapeHtml(o.region)})</option>`).join('')}
+            </select>
+
+            <!-- Quick Rename / Add Outlet Box -->
+            <div id="quick-rename-box" class="hidden mt-2 p-3 rounded-xl bg-[#faf6fc] border border-purple-200 space-y-2">
+              <p class="text-[11px] font-bold text-[#43135A]">Ubah Nama Outlet Terpilih atau Tambah Kode Baru:</p>
+              <div class="grid grid-cols-3 gap-2">
+                <input id="qr-code" type="text" placeholder="Kode (SST)" class="px-2.5 py-1.5 text-xs uppercase bg-white border border-purple-200 rounded-lg" />
+                <input id="qr-name" type="text" placeholder="Nama Outlet" class="px-2.5 py-1.5 text-xs bg-white border border-purple-200 rounded-lg" />
+                <select id="qr-region" class="px-2 py-1.5 text-xs bg-white border border-purple-200 rounded-lg">
+                  <option value="South East">South East</option>
+                  <option value="North West">North West</option>
+                </select>
+              </div>
+              <div class="flex justify-end">
+                <button type="button" onclick="applyQuickOutletSave()" class="px-3 py-1 rounded-lg exo-gradient text-white text-[11px] font-bold cursor-pointer">Terapkan Outlet</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Join</label>
+              <input id="emp-join" type="date" value="${targetOjt && targetOjt.joinDate ? escapeHtml(targetOjt.joinDate) : ''}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#43135A] focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Status Talenta LMS</label>
+              <select id="emp-talenta" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#43135A] focus:outline-none">
+                <option value="Done" ${targetOjt && targetOjt.talenta === 'Done' ? 'selected' : ''}>Done</option>
+                <option value="Proses" ${targetOjt && targetOjt.talenta === 'Proses' ? 'selected' : ''}>Proses</option>
+                <option value="Belum" ${targetOjt && targetOjt.talenta === 'Belum' ? 'selected' : ''}>Belum</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Status Karyawan</label>
+              <select id="emp-status" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#43135A] focus:outline-none">
+                <option value="Aktif" ${!targetOjt || targetOjt.status === 'Aktif' ? 'selected' : ''}>Aktif</option>
+                <option value="Out" ${targetOjt && targetOjt.status === 'Out' ? 'selected' : ''}>Out / Resign</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Catatan</label>
+            <input id="emp-note" type="text" value="${activeTarget ? escapeHtml(activeTarget.note || '') : ''}" placeholder="Catatan penempatan, performa, atau keterangan..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#43135A] focus:outline-none" />
+          </div>
+
+          ${(appData.ojtList.length > 0 || appData.kpiCrewstore.length > 0) ? `
+            <div class="pt-2 border-t border-slate-100">
+              <p class="text-[11px] font-bold text-slate-500 mb-1.5">Daftar Karyawan Terdaftar — Klik untuk Edit atau Hapus:</p>
+              <div class="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto p-2 bg-[#faf6fc] rounded-xl border border-purple-100">
+                ${appData.ojtList.map(o => `
+                  <div class="inline-flex items-center bg-white border border-purple-200 rounded-lg text-[11px] font-semibold overflow-hidden">
+                    <button type="button" onclick="openEmployeeManagerModal('ojt', '${escapeHtml(o.id)}')" class="px-2 py-1 text-[#43135A] hover:bg-purple-50 cursor-pointer">
+                      OJT: ${escapeHtml(o.name)}
+                    </button>
+                    <button type="button" onclick="deleteEmployeeFromHub('ojt', '${escapeHtml(o.id)}')" class="px-1.5 py-1 text-rose-500 hover:bg-rose-50 border-l border-purple-100 cursor-pointer">×</button>
+                  </div>
+                `).join('')}
+                ${appData.kpiCrewstore.map(c => `
+                  <div class="inline-flex items-center bg-white border border-emerald-200 rounded-lg text-[11px] font-semibold overflow-hidden">
+                    <button type="button" onclick="openEmployeeManagerModal('crew', '${escapeHtml(c.id)}')" class="px-2 py-1 text-emerald-800 hover:bg-emerald-50 cursor-pointer">
+                      Crew: ${escapeHtml(c.name)}
+                    </button>
+                    <button type="button" onclick="deleteEmployeeFromHub('crew', '${escapeHtml(c.id)}')" class="px-1.5 py-1 text-rose-500 hover:bg-rose-50 border-l border-emerald-100 cursor-pointer">×</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+            ${activeTarget ? `
+              <button type="button" onclick="deleteEmployeeFromHub('${escapeHtml(editType)}', '${escapeHtml(editId)}', true)" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold cursor-pointer">
+                Hapus Karyawan Ini
+              </button>
+            ` : '<div></div>'}
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer">Batal</button>
+              <button type="submit" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold shadow-sm cursor-pointer">Simpan Karyawan</button>
+            </div>
+          </div>
+        </form>
+      `);
+      syncQuickRenameFields();
+    }
+
+    function toggleQuickRenameBox() {
+      const box = document.getElementById('quick-rename-box');
+      if (box) box.classList.toggle('hidden');
+      syncQuickRenameFields();
+    }
+
+    function syncQuickRenameFields() {
+      const sel = document.getElementById('emp-outlet');
+      const codeInp = document.getElementById('qr-code');
+      const nameInp = document.getElementById('qr-name');
+      const regInp = document.getElementById('qr-region');
+      if (!sel || !codeInp || !nameInp || !regInp) return;
+      const found = BALI_OUTLETS.find(o => o.code === sel.value);
+      if (found) {
+        codeInp.value = found.code;
+        nameInp.value = found.name;
+        regInp.value = found.region;
+      } else {
+        codeInp.value = '';
+        nameInp.value = '';
+      }
+    }
+
+    function applyQuickOutletSave() {
+      const code = document.getElementById('qr-code').value.trim().toUpperCase();
+      const name = document.getElementById('qr-name').value.trim();
+      const region = document.getElementById('qr-region').value;
+      if (!code || !name) {
+        showToast('Isi Kode dan Nama Outlet terlebih dahulu.');
+        return;
+      }
+      const existing = BALI_OUTLETS.find(o => o.code === code);
+      if (existing) {
+        existing.name = name;
+        existing.region = region;
+      } else {
+        BALI_OUTLETS.push({ code, name, region });
+        appData.dailyChecklist.push({ outlet: code, months: {}, reason: '' });
+      }
+      saveData();
+      populateGlobalOutletDropdown();
+      const sel = document.getElementById('emp-outlet');
+      if (sel) {
+        sel.innerHTML = `<option value="">-- Pilih Outlet (Opsional) --</option>` +
+          BALI_OUTLETS.map(o => `<option value="${escapeHtml(o.code)}" ${o.code === code ? 'selected' : ''}>${escapeHtml(o.code)} — ${escapeHtml(o.name)} (${escapeHtml(o.region)})</option>`).join('');
+      }
+      document.getElementById('quick-rename-box').classList.add('hidden');
+      showToast(`Outlet ${code} — ${name} disimpan!`);
+    }
+
+    function saveEmployeeHubForm(e, editType, editId) {
+      e.preventDefault();
+      const role = document.getElementById('emp-role').value;
+      const name = document.getElementById('emp-name').value.trim();
+      const outlet = document.getElementById('emp-outlet').value;
+      const joinDate = document.getElementById('emp-join').value;
+      const talenta = document.getElementById('emp-talenta').value;
+      const status = document.getElementById('emp-status').value;
+      const note = document.getElementById('emp-note').value.trim();
+      const month = getMonthFromDateStr(joinDate) || globalMonthFilter;
+
+      if (!name) return;
+
+      if (editType === 'ojt' && editId) {
+        const item = appData.ojtList.find(x => x.id === editId);
+        if (item) Object.assign(item, { name, outlet, joinDate, month, talenta, status, note });
+        showToast(`Data OJT ${name} diperbarui.`);
+      } else if (editType === 'crew' && editId) {
+        const item = appData.kpiCrewstore.find(x => x.id === editId);
+        if (item) Object.assign(item, { name, outlet, note });
+        showToast(`Data Crewstore ${name} diperbarui.`);
+      } else {
+        if (role === 'ojt' || role === 'both') {
+          appData.ojtList.push({
+            id: 'ojt_' + Date.now() + Math.random().toString(36).slice(2, 5),
+            name,
+            outlet,
+            joinDate,
+            month,
+            talenta,
+            status,
+            note
+          });
+        }
+        if (role === 'crew' || role === 'both') {
+          appData.kpiCrewstore.push({
+            id: 'crew_' + Date.now() + Math.random().toString(36).slice(2, 5),
+            name,
+            outlet,
+            sop: 90,
+            speed: 90,
+            hospitality: 90,
+            cleanliness: 90,
+            note
+          });
+        }
+        showToast(`Karyawan ${name} berhasil ditambahkan!`);
+      }
+
+      saveData();
+      closeModal();
+      renderCurrentModule();
+    }
+
+    function deleteEmployeeFromHub(type, id, closeAfter = false) {
+      if (type === 'ojt') {
+        appData.ojtList = appData.ojtList.filter(x => x.id !== id);
+      } else if (type === 'crew') {
+        appData.kpiCrewstore = appData.kpiCrewstore.filter(x => x.id !== id);
+      }
+      saveData();
+      showToast('Data karyawan dihapus.');
+      if (closeAfter) {
+        closeModal();
+      } else {
+        openEmployeeManagerModal();
+      }
+      renderCurrentModule();
+    }
+
+    // =========================================================================
+    // 5. MODUL 0: RINGKASAN EKSEKUTIF (OVERVIEW)
+    // =========================================================================
+    function renderOverview(container) {
+      const totalOutlets = BALI_OUTLETS.length;
+      const activeOjt = appData.ojtList.filter(o => o.status === 'Aktif').length;
+      const totalExocore = appData.exocoreCases.length;
+      const avgSop = appData.visitOutlet.length
+        ? Math.round(appData.visitOutlet.reduce((s, v) => s + Number(v.score || 0), 0) / appData.visitOutlet.length)
+        : 0;
+      const doneTasks = appData.dayToDay.filter(t => t.done).length;
+      const taskPct = appData.dayToDay.length ? Math.round((doneTasks / appData.dayToDay.length) * 100) : 0;
+
+      container.innerHTML = `
+        <div class="animate-fade-in space-y-6">
+          <!-- Executive Banner -->
+          <div class="exo-gradient rounded-2xl p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-bold tracking-wide text-purple-100">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                ES TELER SULTAN • EXODRINKS INDONESIA
+              </span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+                Halo, Trainer Exodrinks! Siap Kawal Kualitas ${totalOutlets} Outlet Hari Ini?
+              </h3>
+              <p class="text-xs sm:text-sm text-purple-100/90 leading-relaxed">
+                Pantau akurasi kasir <strong>Exocore</strong> (${totalExocore} kasus tercatat), progres <strong>${activeOjt} karyawan OJT aktif</strong>, kepatuhan <strong>Daily Checklist</strong> bulan <strong>${escapeHtml(globalMonthFilter)}</strong>, serta skor audit SOP seluruh outlet dalam satu dashboard terpadu.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+              <div class="bg-white/12 backdrop-blur-xs border border-white/15 rounded-2xl px-4 py-3 text-center min-w-[100px]">
+                <span class="text-[10px] font-bold uppercase text-purple-200 block">Audit SOP</span>
+                <span class="text-xl font-black text-white">${avgSop}<span class="text-xs font-normal text-purple-200">/100</span></span>
+              </div>
+              <div class="bg-white/12 backdrop-blur-xs border border-white/15 rounded-2xl px-4 py-3 text-center min-w-[100px]">
+                <span class="text-[10px] font-bold uppercase text-purple-200 block">Daily Task</span>
+                <span class="text-xl font-black text-emerald-300">${taskPct}%</span>
+              </div>
+              <div class="flex flex-col gap-2">
+                <button onclick="selectModule(1)" class="px-4 py-2 rounded-xl bg-white text-[#43135A] hover:bg-purple-50 text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm cursor-pointer">
+                  <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                  Cek Selisih Kasir
+                </button>
+                <button onclick="selectModule(5)" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                  Log Visit Outlet
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <div onclick="selectModule(1)" class="exo-card p-5 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500">Selisih Kasir Exocore</span>
+                <span class="p-2 rounded-xl bg-rose-50 text-rose-600"><i data-lucide="alert-circle" class="w-4 h-4"></i></span>
+              </div>
+              <p class="text-2xl font-black text-[#2a093b] mt-2">${totalExocore} <span class="text-xs font-semibold text-slate-400">Kasus</span></p>
+              <p class="text-[11px] text-slate-500 mt-1">${appData.exocoreBatches.length} batch kelas training tercatat</p>
+            </div>
+
+            <div onclick="selectModule(2)" class="exo-card p-5 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500">Karyawan OJT Aktif</span>
+                <span class="p-2 rounded-xl bg-purple-50 text-[#43135A]"><i data-lucide="users" class="w-4 h-4"></i></span>
+              </div>
+              <p class="text-2xl font-black text-[#2a093b] mt-2">${activeOjt} <span class="text-xs font-semibold text-slate-400">/ ${appData.ojtList.length} Total</span></p>
+              <p class="text-[11px] text-slate-500 mt-1">Monitoring probation & Talenta LMS</p>
+            </div>
+
+            <div onclick="selectModule(3)" class="exo-card p-5 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500">Total Outlet Terdaftar</span>
+                <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600"><i data-lucide="store" class="w-4 h-4"></i></span>
+              </div>
+              <p class="text-2xl font-black text-[#2a093b] mt-2">${totalOutlets} <span class="text-xs font-semibold text-slate-400">Outlet</span></p>
+              <p class="text-[11px] text-slate-500 mt-1">Periode aktif: ${escapeHtml(globalMonthFilter)}</p>
+            </div>
+
+            <div onclick="selectModule(4)" class="exo-card p-5 cursor-pointer">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-slate-500">Agenda & Refresh</span>
+                <span class="p-2 rounded-xl bg-amber-50 text-amber-600"><i data-lucide="calendar-check" class="w-4 h-4"></i></span>
+              </div>
+              <p class="text-2xl font-black text-[#2a093b] mt-2">${appData.scheduleTrainer.length + appData.refreshTraining.length} <span class="text-xs font-semibold text-slate-400">Agenda</span></p>
+              <p class="text-[11px] text-slate-500 mt-1">${appData.meetings.length} notulensi meeting tersimpan</p>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div class="exo-card p-5 lg:col-span-2">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h4 class="font-bold text-sm text-[#2a093b]">Tren Kepatuhan Daily Checklist (Januari – Desember)</h4>
+                  <p class="text-xs text-slate-500">Jumlah outlet patuh ("YA") dari total ${totalOutlets} outlet terdaftar</p>
+                </div>
+                <button onclick="selectModule(3)" class="text-xs font-bold text-[#43135A] hover:underline cursor-pointer">Buka Matriks →</button>
+              </div>
+              <div class="h-64">
+                <canvas id="overviewChecklistChart"></canvas>
+              </div>
+            </div>
+
+            <div class="exo-card p-5 flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-sm text-[#2a093b]">Komposisi Status Karyawan OJT</h4>
+                <p class="text-xs text-slate-500 mb-4">Perbandingan peserta Aktif vs Out</p>
+              </div>
+              <div class="h-48 flex items-center justify-center">
+                <canvas id="overviewOjtChart"></canvas>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-3 border-t border-slate-100 text-center">
+                <div class="bg-purple-50 rounded-xl p-2">
+                  <span class="text-[11px] font-bold text-[#43135A] block">Aktif</span>
+                  <span class="text-base font-black text-[#2a093b]">${activeOjt}</span>
+                </div>
+                <div class="bg-rose-50 rounded-xl p-2">
+                  <span class="text-[11px] font-bold text-rose-600 block">Out / Resign</span>
+                  <span class="text-base font-black text-rose-700">${appData.ojtList.length - activeOjt}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Render Charts
+      const ctxBar = document.getElementById('overviewChecklistChart');
+      if (ctxBar && window.Chart) {
+        const monthlyCounts = ALL_MONTHS.map(m =>
+          appData.dailyChecklist.filter(d => d.months && d.months[m] === 'YA').length
+        );
+        activeCharts.push(new Chart(ctxBar, {
+          type: 'bar',
+          data: {
+            labels: ALL_MONTHS,
+            datasets: [{
+              label: 'Outlet Patuh (YA)',
+              data: monthlyCounts,
+              backgroundColor: '#43135A',
+              borderRadius: 8
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, ticks: { stepSize: 1 } }
+            }
+          }
+        }));
+      }
+
+      const ctxPie = document.getElementById('overviewOjtChart');
+      if (ctxPie && window.Chart) {
+        const outCount = appData.ojtList.length - activeOjt;
+        activeCharts.push(new Chart(ctxPie, {
+          type: 'doughnut',
+          data: {
+            labels: ['Aktif', 'Out'],
+            datasets: [{
+              data: appData.ojtList.length ? [activeOjt, outCount] : [1, 0],
+              backgroundColor: appData.ojtList.length ? ['#43135A', '#f43f5e'] : ['#e9d8fd', '#f1f5f9'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '68%',
+            plugins: { legend: { display: false } }
+          }
+        }));
+      }
+    }
+
+    // =========================================================================
+    // 6. MODUL 1: TRAINING SELISIH KASIR EXOCORE
+    // =========================================================================
+    function renderExocoreModule(container) {
+      const filteredCases = appData.exocoreCases.filter(c =>
+        matchesGlobalFilters({
+          text: `${c.name} ${c.outlet} ${c.category} ${c.note}`,
+          date: c.date,
+          month: c.month || globalMonthFilter,
+          outlet: c.outlet,
+          region: c.region
+        })
+      );
+
+      container.innerHTML = `
+        <div class="animate-fade-in space-y-6">
+          <!-- Header Actions -->
+          <div class="exo-card p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base text-[#2a093b]">Rekap Kesalahan Input Kasir Exocore (${escapeHtml(globalMonthFilter)})</h3>
+              <p class="text-xs text-slate-500">Catat selisih transaksi crewstore, status training susulan, serta riwayat kelas In-Class / Zoom</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="openExocoreBatchModal()" class="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-[#43135A] border border-purple-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="presentation" class="w-4 h-4"></i>
+                + Batch Kelas Training
+              </button>
+              <button onclick="openExocoreCaseModal()" class="px-3.5 py-2 rounded-xl exo-gradient text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                + Catat Kesalahan Kasir
+              </button>
+            </div>
+          </div>
+
+          <!-- Table Kesalahan Kasir -->
+          <div class="exo-card overflow-hidden">
+            <div class="px-5 py-3.5 bg-[#faf6fc] border-b border-purple-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-[#43135A]">Daftar Kesalahan Crewstore (${filteredCases.length})</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                    <th class="py-3 px-4">Tanggal</th>
+                    <th class="py-3 px-4">Nama Crewstore</th>
+                    <th class="py-3 px-4">Outlet & Region</th>
+                    <th class="py-3 px-4">Jenis Kesalahan</th>
+                    <th class="py-3 px-4">Nominal Selisih</th>
+                    <th class="py-3 px-4">Status Training</th>
+                    <th class="py-3 px-4">Keterangan (Inline Edit)</th>
+                    <th class="py-3 px-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs">
+                  ${filteredCases.length === 0 ? `
+                    <tr>
+                      <td colspan="8" class="py-10 text-center text-slate-400">
+                        Belum ada data kesalahan kasir Exocore pada periode <strong>${escapeHtml(globalMonthFilter)}</strong>. Klik <strong>+ Catat Kesalahan Kasir</strong> untuk menambahkan.
+                      </td>
+                    </tr>
+                  ` : filteredCases.map(c => `
+                    <tr class="hover:bg-purple-50/40">
+                      <td class="py-3 px-4 whitespace-nowrap font-medium text-slate-600">${escapeHtml(c.date || '-')}</td>
+                      <td class="py-3 px-4 font-bold text-[#2a093b]">${escapeHtml(c.name)}</td>
+                      <td class="py-3 px-4">
+                        <span class="px-2 py-0.5 rounded-md bg-purple-100 text-[#43135A] font-bold text-[11px]">${escapeHtml(c.outlet || '-')}</span>
+                        <span class="text-[11px] text-slate-500 ml-1">${escapeHtml(c.region || getOutletInfo(c.outlet).region)}</span>
+                      </td>
+                      <td class="py-3 px-4 text-slate-700">${escapeHtml(c.category || '-')}</td>
+                      <td class="py-3 px-4 font-bold text-rose-600">Rp ${Number(c.amount || 0).toLocaleString('id-ID')}</td>
+                      <td class="py-3 px-4">
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                          c.status === 'Sudah Training' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
+                        }">${escapeHtml(c.status || 'Belum Training')}</span>
+                      </td>
+                      <td class="py-3 px-4 min-w-[180px]">
+                        <input type="text" value="${escapeHtml(c.note || '')}" onchange="updateExocoreCaseNote('${escapeHtml(c.id)}', this.value)" placeholder="Tambah keterangan..." class="w-full px-2.5 py-1 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:ring-1 focus:ring-[#43135A]" />
+                      </td>
+                      <td class="py-3 px-4 text-right whitespace-nowrap">
+                        <button onclick="openExocoreCaseModal('${escapeHtml(c.id)}')" class="p-1.5 rounded-lg text-[#43135A] hover:bg-purple-100 cursor-pointer" title="Edit"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                        <button onclick="deleteExocoreCase('${escapeHtml(c.id)}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 cursor-pointer" title="Hapus"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Batch Training Section -->
+          <div class="exo-card overflow-hidden">
+            <div class="px-5 py-3.5 bg-[#faf6fc] border-b border-purple-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-[#43135A]">Jadwal & Riwayat Batch Training Exocore (${appData.exocoreBatches.length})</span>
+            </div>
+            <div class="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${appData.exocoreBatches.length === 0 ? `
+                <p class="text-xs text-slate-400 col-span-full text-center py-6">Belum ada jadwal batch kelas In-Class / Zoom Exocore.</p>
+              ` : appData.exocoreBatches.map(b => `
+                <div class="border border-purple-100 rounded-xl p-4 bg-[#fcfaff] space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-purple-100 text-[#43135A]">${escapeHtml(b.method || 'In-Class')}</span>
+                      <h4 class="font-bold text-sm text-[#2a093b] mt-1">${escapeHtml(b.title)}</h4>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <button onclick="openExocoreBatchModal('${escapeHtml(b.id)}')" class="p-1 text-[#43135A] hover:bg-purple-100 rounded-lg cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                      <button onclick="deleteExocoreBatch('${escapeHtml(b.id)}')" class="p-1 text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </div>
+                  </div>
+                  <p class="text-xs text-slate-500"><i data-lucide="calendar" class="w-3 h-3 inline mr-1"></i>${escapeHtml(b.date || '-')}</p>
+                  <p class="text-xs text-slate-700"><strong>Peserta:</strong> ${escapeHtml(b.participants || '-')}</p>
+                  <input type="text" value="${escapeHtml(b.note || '')}" onchange="updateExocoreBatchNote('${escapeHtml(b.id)}', this.value)" placeholder="Keterangan batch..." class="w-full px-2.5 py-1 text-xs bg-white border border-purple-100 rounded-lg" />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openExocoreCaseModal(editId = '') {
+      const item = editId ? appData.exocoreCases.find(x => x.id === editId) : null;
+      openModal(`
+        <div class="exo-gradient px-6 py-4 text-white flex items-center justify-between">
+          <h3 class="font-bold text-base">${item ? 'Edit Kesalahan Kasir Exocore' : 'Catat Kesalahan Kasir Exocore'}</h3>
+          <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form onsubmit="saveExocoreCase(event, '${escapeHtml(editId)}')" class="p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Kejadian *</label>
+              <input id="exo-date" type="date" required value="${item ? escapeHtml(item.date) : globalDateFilter}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Crewstore *</label>
+              <input id="exo-name" type="text" required value="${item ? escapeHtml(item.name) : ''}" placeholder="Nama karyawan..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kode Outlet</label>
+              <select id="exo-outlet" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+                <option value="">-- Pilih Outlet --</option>
+                ${BALI_OUTLETS.map(o => `<option value="${escapeHtml(o.code)}" ${item && item.outlet === o.code ? 'selected' : ''}>${escapeHtml(o.code)} — ${escapeHtml(o.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nominal Selisih (Rp)</label>
+              <input id="exo-amount" type="number" min="0" value="${item ? Number(item.amount || 0) : 0}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Kesalahan *</label>
+              <select id="exo-cat" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+                <option value="Salah Input Menu / Topping" ${item && item.category === 'Salah Input Menu / Topping' ? 'selected' : ''}>Salah Input Menu / Topping</option>
+                <option value="Tidak Input Order Online" ${item && item.category === 'Tidak Input Order Online' ? 'selected' : ''}>Tidak Input Order Online</option>
+                <option value="Selisih Tunai / QRIS" ${item && item.category === 'Selisih Tunai / QRIS' ? 'selected' : ''}>Selisih Tunai / QRIS</option>
+                <option value="Double Input / Void Salah" ${item && item.category === 'Double Input / Void Salah' ? 'selected' : ''}>Double Input / Void Salah</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Status Training</label>
+              <select id="exo-status" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+                <option value="Belum Training" ${item && item.status === 'Belum Training' ? 'selected' : ''}>Belum Training</option>
+                <option value="Sudah Training" ${item && item.status === 'Sudah Training' ? 'selected' : ''}>Sudah Training</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan / Kronologi</label>
+            <input id="exo-note" type="text" value="${item ? escapeHtml(item.note || '') : ''}" placeholder="Detail kejadian salah input..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold cursor-pointer">Simpan Data</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveExocoreCase(e, editId) {
+      e.preventDefault();
+      const date = document.getElementById('exo-date').value;
+      const name = document.getElementById('exo-name').value.trim();
+      const outlet = document.getElementById('exo-outlet').value;
+      const amount = Number(document.getElementById('exo-amount').value || 0);
+      const category = document.getElementById('exo-cat').value;
+      const status = document.getElementById('exo-status').value;
+      const note = document.getElementById('exo-note').value.trim();
+      const month = getMonthFromDateStr(date) || globalMonthFilter;
+      const region = getOutletInfo(outlet).region;
+
+      if (editId) {
+        const item = appData.exocoreCases.find(x => x.id === editId);
+        if (item) Object.assign(item, { date, month, name, outlet, region, amount, category, status, note });
+        showToast('Catatan selisih kasir diperbarui.');
+      } else {
+        appData.exocoreCases.push({
+          id: 'exo_' + Date.now(),
+          date, month, name, outlet, region, amount, category, status, note
+        });
+        showToast('Kesalahan kasir Exocore berhasil dicatat.');
+      }
+      saveData();
+      closeModal();
+      renderCurrentModule();
+    }
+
+    function updateExocoreCaseNote(id, val) {
+      const item = appData.exocoreCases.find(x => x.id === id);
+      if (item) {
+        item.note = val;
+        saveData();
+        showToast('Keterangan diperbarui.');
+      }
+    }
+
+    function deleteExocoreCase(id) {
+      appData.exocoreCases = appData.exocoreCases.filter(x => x.id !== id);
+      saveData();
+      showToast('Data selisih kasir dihapus.');
+      renderCurrentModule();
+    }
+
+    function openExocoreBatchModal(editId = '') {
+      const item = editId ? appData.exocoreBatches.find(x => x.id === editId) : null;
+      openModal(`
+        <div class="exo-gradient px-6 py-4 text-white flex items-center justify-between">
+          <h3 class="font-bold text-base">${item ? 'Edit Batch Training Exocore' : 'Tambah Batch Training Exocore'}</h3>
+          <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form onsubmit="saveExocoreBatch(event, '${escapeHtml(editId)}')" class="p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Judul Batch *</label>
+              <input id="batch-title" type="text" required value="${item ? escapeHtml(item.title) : ''}" placeholder="Contoh: Batch 1 Selisih Exocore" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Pelaksanaan *</label>
+              <input id="batch-date" type="date" required value="${item ? escapeHtml(item.date) : globalDateFilter}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Metode Pelaksanaan</label>
+            <select id="batch-method" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+              <option value="In-Class" ${item && item.method === 'In-Class' ? 'selected' : ''}>In-Class (Tatap Muka)</option>
+              <option value="Zoom / G-Meet" ${item && item.method === 'Zoom / G-Meet' ? 'selected' : ''}>Zoom / Google Meet</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Daftar Peserta *</label>
+            <input id="batch-part" type="text" required value="${item ? escapeHtml(item.participants) : ''}" placeholder="Pisahkan dengan koma..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Batch</label>
+            <input id="batch-note" type="text" value="${item ? escapeHtml(item.note || '') : ''}" placeholder="Catatan kehadiran / susulan..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold cursor-pointer">Simpan Batch</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveExocoreBatch(e, editId) {
+      e.preventDefault();
+      const title = document.getElementById('batch-title').value.trim();
+      const date = document.getElementById('batch-date').value;
+      const method = document.getElementById('batch-method').value;
+      const participants = document.getElementById('batch-part').value.trim();
+      const note = document.getElementById('batch-note').value.trim();
+
+      if (editId) {
+        const item = appData.exocoreBatches.find(x => x.id === editId);
+        if (item) Object.assign(item, { title, date, method, participants, note });
+      } else {
+        appData.exocoreBatches.push({ id: 'batch_' + Date.now(), title, date, method, participants, note });
+      }
+      saveData();
+      closeModal();
+      showToast('Batch training Exocore disimpan.');
+      renderCurrentModule();
+    }
+
+    function updateExocoreBatchNote(id, val) {
+      const item = appData.exocoreBatches.find(x => x.id === id);
+      if (item) {
+        item.note = val;
+        saveData();
+        showToast('Keterangan batch diperbarui.');
+      }
+    }
+
+    function deleteExocoreBatch(id) {
+      appData.exocoreBatches = appData.exocoreBatches.filter(x => x.id !== id);
+      saveData();
+      showToast('Batch training dihapus.');
+      renderCurrentModule();
+    }
+
+    // =========================================================================
+    // 7. MODUL 2: DATA KARYAWAN OJT
+    // =========================================================================
+    function renderOjtModule(container) {
+      const filtered = appData.ojtList.filter(o =>
+        matchesGlobalFilters({
+          text: `${o.name} ${o.outlet} ${o.talenta} ${o.status} ${o.note}`,
+          date: o.joinDate,
+          month: o.month || '',
+          outlet: o.outlet
+        })
+      );
+
+      container.innerHTML = `
+        <div class="animate-fade-in space-y-6">
+          <div class="exo-card p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base text-[#2a093b]">Database Karyawan OJT (On-the-Job Training)</h3>
+              <p class="text-xs text-slate-500">Kelola peserta OJT, tanggal join, status Talenta LMS, dan toggle cepat status Aktif / Out</p>
+            </div>
+            <button onclick="openOjtModal()" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="user-plus" class="w-4 h-4"></i>
+              + Tambah Karyawan OJT
+            </button>
+          </div>
+
+          <div class="exo-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                    <th class="py-3 px-4">No</th>
+                    <th class="py-3 px-4">Nama Karyawan</th>
+                    <th class="py-3 px-4">Outlet</th>
+                    <th class="py-3 px-4">Tanggal Join</th>
+                    <th class="py-3 px-4">Talenta LMS</th>
+                    <th class="py-3 px-4">Status (Klik Ubah)</th>
+                    <th class="py-3 px-4">Keterangan (Inline Edit)</th>
+                    <th class="py-3 px-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs">
+                  ${filtered.length === 0 ? `
+                    <tr>
+                      <td colspan="8" class="py-10 text-center text-slate-400">
+                        Belum ada data karyawan OJT yang sesuai filter. Klik <strong>+ Tambah Karyawan OJT</strong> untuk mengisi data baru.
+                      </td>
+                    </tr>
+                  ` : filtered.map((o, idx) => `
+                    <tr class="hover:bg-purple-50/40">
+                      <td class="py-3 px-4 font-bold text-slate-400">${idx + 1}</td>
+                      <td class="py-3 px-4 font-bold text-[#2a093b]">${escapeHtml(o.name)}</td>
+                      <td class="py-3 px-4">
+                        <span class="px-2 py-0.5 rounded-md bg-purple-100 text-[#43135A] font-bold text-[11px]">${escapeHtml(o.outlet || '-')}</span>
+                      </td>
+                      <td class="py-3 px-4 text-slate-600">${escapeHtml(o.joinDate || '-')}</td>
+                      <td class="py-3 px-4">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+                          o.talenta === 'Done' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
+                        }">${escapeHtml(o.talenta || 'Proses')}</span>
+                      </td>
+                      <td class="py-3 px-4">
+                        <button onclick="toggleOjtStatus('${escapeHtml(o.id)}')" class="px-3 py-1 rounded-full text-[11px] font-extrabold transition cursor-pointer ${
+                          o.status === 'Aktif' ? 'bg-[#43135A] text-white' : 'bg-rose-100 text-rose-700'
+                        }">${escapeHtml(o.status)}</button>
+                      </td>
+                      <td class="py-3 px-4 min-w-[180px]">
+                        <input type="text" value="${escapeHtml(o.note || '')}" onchange="updateOjtNote('${escapeHtml(o.id)}', this.value)" placeholder="Keterangan OJT..." class="w-full px-2.5 py-1 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:ring-1 focus:ring-[#43135A]" />
+                      </td>
+                      <td class="py-3 px-4 text-right whitespace-nowrap">
+                        <button onclick="openOjtModal('${escapeHtml(o.id)}')" class="p-1.5 rounded-lg text-[#43135A] hover:bg-purple-100 cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                        <button onclick="deleteOjt('${escapeHtml(o.id)}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openOjtModal(editId = '') {
+      const item = editId ? appData.ojtList.find(x => x.id === editId) : null;
+      openModal(`
+        <div class="exo-gradient px-6 py-4 text-white flex items-center justify-between">
+          <h3 class="font-bold text-base">${item ? 'Edit Karyawan OJT' : 'Tambah Karyawan OJT'}</h3>
+          <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form onsubmit="saveOjt(event, '${escapeHtml(editId)}')" class="p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap *</label>
+              <input id="ojt-name" type="text" required value="${item ? escapeHtml(item.name) : ''}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kode Outlet</label>
+              <select id="ojt-outlet" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+                <option value="">-- Pilih Outlet --</option>
+                ${BALI_OUTLETS.map(o => `<option value="${escapeHtml(o.code)}" ${item && item.outlet === o.code ? 'selected' : ''}>${escapeHtml(o.code)} — ${escapeHtml(o.name)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Join</label>
+              <input id="ojt-join" type="date" value="${item ? escapeHtml(item.joinDate || '') : globalDateFilter}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Status Talenta</label>
+              <select id="ojt-talenta" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+                <option value="Done" ${item && item.talenta === 'Done' ? 'selected' : ''}>Done</option>
+                <option value="Proses" ${item && item.talenta === 'Proses' ? 'selected' : ''}>Proses</option>
+                <option value="Belum" ${item && item.talenta === 'Belum' ? 'selected' : ''}>Belum</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+              <select id="ojt-status" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+                <option value="Aktif" ${!item || item.status === 'Aktif' ? 'selected' : ''}>Aktif</option>
+                <option value="Out" ${item && item.status === 'Out' ? 'selected' : ''}>Out</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan</label>
+            <input id="ojt-note" type="text" value="${item ? escapeHtml(item.note || '') : ''}" placeholder="Catatan mentor / alasan keluar..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold cursor-pointer">Simpan OJT</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveOjt(e, editId) {
+      e.preventDefault();
+      const name = document.getElementById('ojt-name').value.trim();
+      const outlet = document.getElementById('ojt-outlet').value;
+      const joinDate = document.getElementById('ojt-join').value;
+      const talenta = document.getElementById('ojt-talenta').value;
+      const status = document.getElementById('ojt-status').value;
+      const note = document.getElementById('ojt-note').value.trim();
+      const month = getMonthFromDateStr(joinDate) || '';
+
+      if (editId) {
+        const item = appData.ojtList.find(x => x.id === editId);
+        if (item) Object.assign(item, { name, outlet, joinDate, month, talenta, status, note });
+      } else {
+        appData.ojtList.push({ id: 'ojt_' + Date.now(), name, outlet, joinDate, month, talenta, status, note });
+      }
+      saveData();
+      closeModal();
+      showToast(`Data OJT ${name} disimpan.`);
+      renderCurrentModule();
+    }
+
+    function toggleOjtStatus(id) {
+      const item = appData.ojtList.find(x => x.id === id);
+      if (item) {
+        item.status = item.status === 'Aktif' ? 'Out' : 'Aktif';
+        saveData();
+        showToast(`Status ${item.name} diubah menjadi ${item.status}.`);
+        renderCurrentModule();
+      }
+    }
+
+    function updateOjtNote(id, val) {
+      const item = appData.ojtList.find(x => x.id === id);
+      if (item) {
+        item.note = val;
+        saveData();
+        showToast('Keterangan OJT diperbarui.');
+      }
+    }
+
+    function deleteOjt(id) {
+      appData.ojtList = appData.ojtList.filter(x => x.id !== id);
+      saveData();
+      showToast('Karyawan OJT dihapus.');
+      renderCurrentModule();
+    }
+
+    // =========================================================================
+    // 8. MODUL 3: REKAPITULASI BULANAN DAILY CHECKLIST
+    // =========================================================================
+    function renderDailyChecklistModule(container) {
+      const rows = BALI_OUTLETS.filter(o =>
+        matchesGlobalFilters({
+          text: `${o.code} ${o.name} ${o.region}`,
+          outlet: o.code,
+          region: o.region
+        })
+      );
+
+      container.innerHTML = `
+        <div class="animate-fade-in space-y-6">
+          <div class="exo-card p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base text-[#2a093b]">Rekapitulasi Bulanan Daily Checklist (${BALI_OUTLETS.length} Outlet)</h3>
+              <p class="text-xs text-slate-500">Pilih status kepatuhan (YA / TIDAK) untuk setiap bulan (Januari – Desember) dan edit keterangan secara langsung</p>
+            </div>
+            <button onclick="openOutletManagerModal()" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              + Tambah Outlet Baru
+            </button>
+          </div>
+
+          <div class="exo-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                    <th class="py-3 px-3 sticky left-0 bg-slate-50 z-10">Outlet</th>
+                    ${ALL_MONTHS.map(m => `
+                      <th class="py-3 px-2 text-center ${m === globalMonthFilter ? 'bg-purple-100 text-[#43135A]' : ''}">${m.slice(0, 3)}</th>
+                    `).join('')}
+                    <th class="py-3 px-3 min-w-[200px]">Keterangan / Reason</th>
+                    <th class="py-3 px-3 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs">
+                  ${rows.length === 0 ? `
+                    <tr>
+                      <td colspan="15" class="py-10 text-center text-slate-400">
+                        Belum ada outlet terdaftar. Klik <strong>+ Tambah Outlet Baru</strong> untuk mulai mencatat rekap Daily Checklist.
+                      </td>
+                    </tr>
+                  ` : rows.map(o => {
+                    let rec = appData.dailyChecklist.find(d => d.outlet === o.code);
+                    if (!rec) {
+                      rec = { outlet: o.code, months: {}, reason: '' };
+                      appData.dailyChecklist.push(rec);
+                    }
+                    return `
+                      <tr class="hover:bg-purple-50/40">
+                        <td class="py-2.5 px-3 sticky left-0 bg-white z-10 border-r border-slate-100 whitespace-nowrap">
+                          <span class="font-extrabold text-[#43135A]">${escapeHtml(o.code)}</span>
+                          <span class="text-slate-500 block text-[11px]">${escapeHtml(o.name)}</span>
+                        </td>
+                        ${ALL_MONTHS.map(m => {
+                          const val = (rec.months && rec.months[m]) || '';
+                          return `
+                            <td class="py-2 px-1.5 text-center ${m === globalMonthFilter ? 'bg-purple-50/70' : ''}">
+                              <select onchange="updateChecklistCell('${escapeHtml(o.code)}', '${m}', this.value)" class="px-1.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${
+                                val === 'YA'
+                                  ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                                  : val === 'TIDAK'
+                                    ? 'bg-rose-100 text-rose-800 border-rose-200'
+                                    : 'bg-slate-50 text-slate-400 border-slate-200'
+                              }">
+                                <option value="" ${val === '' ? 'selected' : ''}>-</option>
+                                <option value="YA" ${val === 'YA' ? 'selected' : ''}>YA</option>
+                                <option value="TIDAK" ${val === 'TIDAK' ? 'selected' : ''}>TDK</option>
+                              </select>
+                            </td>
+                          `;
+                        }).join('')}
+                        <td class="py-2 px-3">
+                          <input type="text" value="${escapeHtml(rec.reason || '')}" onchange="updateChecklistReason('${escapeHtml(o.code)}', this.value)" placeholder="Isi reason / tanggal kosong..." class="w-full px-2.5 py-1 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:ring-1 focus:ring-[#43135A]" />
+                        </td>
+                        <td class="py-2 px-3 text-right whitespace-nowrap">
+                          <button onclick="openOutletManagerModal('${escapeHtml(o.code)}')" class="p-1.5 rounded-lg text-[#43135A] hover:bg-purple-100 cursor-pointer" title="Edit Outlet"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                          <button onclick="deleteOutlet('${escapeHtml(o.code)}', false)" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50 cursor-pointer" title="Hapus Outlet"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateChecklistCell(outletCode, month, val) {
+      let rec = appData.dailyChecklist.find(d => d.outlet === outletCode);
+      if (!rec) {
+        rec = { outlet: outletCode, months: {}, reason: '' };
+        appData.dailyChecklist.push(rec);
+      }
+      if (!rec.months) rec.months = {};
+      rec.months[month] = val;
+      saveData();
+      showToast(`Checklist ${outletCode} (${month}) disimpan.`);
+      renderCurrentModule();
+    }
+
+    function updateChecklistReason(outletCode, val) {
+      let rec = appData.dailyChecklist.find(d => d.outlet === outletCode);
+      if (!rec) {
+        rec = { outlet: outletCode, months: {}, reason: '' };
+        appData.dailyChecklist.push(rec);
+      }
+      rec.reason = val;
+      saveData();
+      showToast(`Keterangan ${outletCode} diperbarui.`);
+    }
+
+    // =========================================================================
+    // 9. MODUL 4: SCHEDULE TRAINER (+ KATEGORI DINAMIS)
+    // =========================================================================
+    let scheduleCategoryFilter = 'ALL';
+
+    function renderScheduleModule(container) {
+      const filtered = appData.scheduleTrainer.filter(s => {
+        if (scheduleCategoryFilter !== 'ALL' && s.category !== scheduleCategoryFilter) return false;
+        return matchesGlobalFilters({
+          text: `${s.title} ${s.category} ${s.location} ${s.note}`,
+          date: s.date,
+          month: s.month || globalMonthFilter,
+          outlet: s.location
+        });
+      });
+
+      container.innerHTML = `
+        <div class="animate-fade-in space-y-6">
+          <div class="exo-card p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base text-[#2a093b]">Schedule Trainer (${escapeHtml(globalMonthFilter)})</h3>
+              <p class="text-xs text-slate-500">Atur jadwal training, visit outlet, dan tambahkan kategori kegiatan kustom sesuai kebutuhan</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select onchange="scheduleCategoryFilter=this.value; renderCurrentModule();" class="px-3 py-2 text-xs font-semibold bg-[#faf6fc] border border-purple-200 rounded-xl text-[#43135A] cursor-pointer">
+                <option value="ALL" ${scheduleCategoryFilter === 'ALL' ? 'selected' : ''}>Semua Kategori</option>
+                ${appData.scheduleCategories.map(cat => `<option value="${escapeHtml(cat)}" ${scheduleCategoryFilter === cat ? 'selected' : ''}>${escapeHtml(cat)}</option>`).join('')}
+              </select>
+              <button onclick="openAddCategoryModal()" class="px-3 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-[#43135A] border border-purple-200 text-xs font-bold cursor-pointer">
+                + Kategori
+              </button>
+              <button onclick="openScheduleModal()" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                + Tambah Jadwal
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${filtered.length === 0 ? `
+              <div class="exo-card p-10 col-span-full text-center text-xs text-slate-400">
+                Belum ada schedule trainer pada periode <strong>${escapeHtml(globalMonthFilter)}</strong>. Klik <strong>+ Tambah Jadwal</strong> untuk membuat agenda baru.
+              </div>
+            ` : filtered.map(s => `
+              <div class="exo-card p-5 flex flex-col justify-between space-y-3">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-[#43135A]">${escapeHtml(s.category)}</span>
+                    <button onclick="toggleScheduleStatus('${escapeHtml(s.id)}')" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold cursor-pointer ${
+                      s.status === 'Selesai' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
+                    }">${escapeHtml(s.status || 'Terjadwal')}</button>
+                  </div>
+                  <h4 class="font-extrabold text-sm text-[#2a093b] mt-2.5">${escapeHtml(s.title)}</h4>
+                  <p class="text-xs text-slate-500 mt-1"><i data-lucide="calendar" class="w-3.5 h-3.5 inline mr-1"></i>${escapeHtml(s.date || '-')} • ${escapeHtml(s.time || '-')}</p>
+                  <p class="text-xs text-slate-600 mt-0.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 inline mr-1"></i>${escapeHtml(s.location || '-')}</p>
+                </div>
+                <div class="pt-2 border-t border-slate-100 flex items-center gap-2">
+                  <input type="text" value="${escapeHtml(s.note || '')}" onchange="updateScheduleNote('${escapeHtml(s.id)}', this.value)" placeholder="Keterangan jadwal..." class="flex-1 px-2.5 py-1 text-xs bg-slate-50 border border-slate-200 rounded-lg" />
+                  <button onclick="openScheduleModal('${escapeHtml(s.id)}')" class="p-1.5 text-[#43135A] hover:bg-purple-50 rounded-lg cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                  <button onclick="deleteSchedule('${escapeHtml(s.id)}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openAddCategoryModal() {
+      openModal(`
+        <div class="exo-gradient px-6 py-4 text-white flex items-center justify-between">
+          <h3 class="font-bold text-base">Tambah Kategori Agenda Baru</h3>
+          <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form onsubmit="saveNewCategory(event)" class="p-6 space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kategori Baru *</label>
+            <input id="new-cat-name" type="text" required placeholder="Contoh: Audit Kebersihan / Coaching 1-on-1" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${appData.scheduleCategories.map(c => `<span class="px-2.5 py-1 rounded-full bg-purple-50 text-[#43135A] text-[11px] font-semibold border border-purple-200">${escapeHtml(c)}</span>`).join('')}
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold cursor-pointer">Simpan Kategori</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveNewCategory(e) {
+      e.preventDefault();
+      const val = document.getElementById('new-cat-name').value.trim();
+      if (val && !appData.scheduleCategories.includes(val)) {
+        appData.scheduleCategories.push(val);
+        saveData();
+        showToast(`Kategori "${val}" ditambahkan!`);
+      }
+      closeModal();
+      renderCurrentModule();
+    }
+
+    function openScheduleModal(editId = '') {
+      const item = editId ? appData.scheduleTrainer.find(x => x.id === editId) : null;
+      openModal(`
+        <div class="exo-gradient px-6 py-4 text-white flex items-center justify-between">
+          <h3 class="font-bold text-base">${item ? 'Edit Schedule Trainer' : 'Tambah Schedule Trainer'}</h3>
+          <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form onsubmit="saveSchedule(event, '${escapeHtml(editId)}')" class="p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal *</label>
+              <input id="sch-date" type="date" required value="${item ? escapeHtml(item.date) : globalDateFilter}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Waktu *</label>
+              <input id="sch-time" type="text" required value="${item ? escapeHtml(item.time) : '10:00 - 12:00 WITA'}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kategori *</label>
+              <select id="sch-cat" onchange="toggleInlineNewCat(this.value)" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+                ${appData.scheduleCategories.map(c => `<option value="${escapeHtml(c)}" ${item && item.category === c ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+                <option value="__NEW__">+ Tambah Kategori Baru...</option>
+              </select>
+              <input id="sch-cat-custom" type="text" placeholder="Ketik nama kategori baru..." class="hidden mt-2 w-full px-3 py-2 text-xs border border-purple-300 bg-purple-50/40 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi / Outlet *</label>
+              <input id="sch-loc" type="text" required value="${item ? escapeHtml(item.location) : ''}" placeholder="Contoh: Outlet SST / Google Meet" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kegiatan *</label>
+            <input id="sch-title" type="text" required value="${item ? escapeHtml(item.title) : ''}" placeholder="Deskripsi agenda trainer..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan</label>
+            <input id="sch-note" type="text" value="${item ? escapeHtml(item.note || '') : ''}" placeholder="Catatan tambahan..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold cursor-pointer">Simpan Jadwal</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function toggleInlineNewCat(val) {
+      const inp = document.getElementById('sch-cat-custom');
+      if (!inp) return;
+      if (val === '__NEW__') {
+        inp.classList.remove('hidden');
+        inp.focus();
+      } else {
+        inp.classList.add('hidden');
+      }
+    }
+
+    function saveSchedule(e, editId) {
+      e.preventDefault();
+      const date = document.getElementById('sch-date').value;
+      const time = document.getElementById('sch-time').value.trim();
+      let category = document.getElementById('sch-cat').value;
+      if (category === '__NEW__') {
+        const custom = document.getElementById('sch-cat-custom').value.trim();
+        category = custom || 'Lainnya';
+        if (!appData.scheduleCategories.includes(category)) {
+          appData.scheduleCategories.push(category);
+        }
+      }
+      const location = document.getElementById('sch-loc').value.trim();
+      const title = document.getElementById('sch-title').value.trim();
+      const note = document.getElementById('sch-note').value.trim();
+      const month = getMonthFromDateStr(date) || globalMonthFilter;
+
+      if (editId) {
+        const item = appData.scheduleTrainer.find(x => x.id === editId);
+        if (item) Object.assign(item, { date, month, time, category, location, title, note });
+      } else {
+        appData.scheduleTrainer.push({ id: 'sch_' + Date.now(), date, month, time, category, location, title, status: 'Terjadwal', note });
+      }
+      saveData();
+      closeModal();
+      showToast('Schedule trainer berhasil disimpan.');
+      renderCurrentModule();
+    }
+
+    function toggleScheduleStatus(id) {
+      const item = appData.scheduleTrainer.find(x => x.id === id);
+      if (item) {
+        item.status = item.status === 'Selesai' ? 'Terjadwal' : 'Selesai';
+        saveData();
+        renderCurrentModule();
+      }
+    }
+
+    function updateScheduleNote(id, val) {
+      const item = appData.scheduleTrainer.find(x => x.id === id);
+      if (item) { item.note = val; saveData(); showToast('Keterangan diperbarui.'); }
+    }
+
+    function deleteSchedule(id) {
+      appData.scheduleTrainer = appData.scheduleTrainer.filter(x => x.id !== id);
+      saveData();
+      showToast('Jadwal dihapus.');
+      renderCurrentModule();
+    }
+
+    // =========================================================================
+    // 10. MODUL 5: VISIT OUTLET & AUDIT SOP
+    // =========================================================================
+    function renderVisitModule(container) {
+      const filtered = appData.visitOutlet.filter(v =>
+        matchesGlobalFilters({
+          text: `${v.outlet} ${v.findings} ${v.actionPlan}`,
+          date: v.date,
+          month: v.month || globalMonthFilter,
+          outlet: v.outlet
+        })
+      );
+
+      container.innerHTML = `
+        <div class="animate-fade-in space-y-6">
+          <div class="exo-card p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base text-[#2a093b]">Laporan Visit Outlet & Audit SOP (${escapeHtml(globalMonthFilter)})</h3>
+              <p class="text-xs text-slate-500">Catat hasil kunjungan outlet, skor kepatuhan SOP (0–100), temuan lapangan, dan tindak lanjut</p>
+            </div>
+            <button onclick="openVisitModal()" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              + Log Visit Outlet
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${filtered.length === 0 ? `
+              <div class="exo-card p-10 col-span-full text-center text-xs text-slate-400">
+                Belum ada catatan visit outlet pada bulan <strong>${escapeHtml(globalMonthFilter)}</strong>. Klik <strong>+ Log Visit Outlet</strong> untuk menambahkan.
+              </div>
+            ` : filtered.map(v => `
+              <div class="exo-card p-5 space-y-3">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-md bg-purple-100 text-[#43135A] font-extrabold text-xs">${escapeHtml(v.outlet)} — ${escapeHtml(getOutletInfo(v.outlet).name)}</span>
+                    <p class="text-xs text-slate-400 mt-1">${escapeHtml(v.date || '-')}</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-xl font-black text-xs ${Number(v.score) >= 85 ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+                      Skor SOP: ${Number(v.score || 0)}/100
+                    </span>
+                    <button onclick="openVisitModal('${escapeHtml(v.id)}')" class="p-1.5 text-[#43135A] hover:bg-purple-50 rounded-lg cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                    <button onclick="deleteVisit('${escapeHtml(v.id)}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                </div>
+                <div class="text-xs space-y-1 bg-[#faf6fc] p-3 rounded-xl border border-purple-100">
+                  <p><strong>Temuan Lapangan:</strong> ${escapeHtml(v.findings || '-')}</p>
+                  <p><strong>Action Plan / Keterangan:</strong> ${escapeHtml(v.actionPlan || '-')}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openVisitModal(editId = '') {
+      const item = editId ? appData.visitOutlet.find(x => x.id === editId) : null;
+      openModal(`
+        <div class="exo-gradient px-6 py-4 text-white flex items-center justify-between">
+          <h3 class="font-bold text-base">${item ? 'Edit Log Visit Outlet' : 'Tambah Log Visit Outlet'}</h3>
+          <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form onsubmit="saveVisit(event, '${escapeHtml(editId)}')" class="p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Visit *</label>
+              <input id="vis-date" type="date" required value="${item ? escapeHtml(item.date) : globalDateFilter}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Outlet *</label>
+              <select id="vis-outlet" required class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+                ${BALI_OUTLETS.length === 0 ? '<option value="UMUM">UMUM (Belum ada outlet)</option>' : BALI_OUTLETS.map(o => `<option value="${escapeHtml(o.code)}" ${item && item.outlet === o.code ? 'selected' : ''}>${escapeHtml(o.code)} — ${escapeHtml(o.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Skor SOP (0-100) *</label>
+              <input id="vis-score" type="number" min="0" max="100" required value="${item ? Number(item.score) : 90}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Temuan Audit / Observasi *</label>
+            <input id="vis-find" type="text" required value="${item ? escapeHtml(item.findings) : ''}" placeholder="Contoh: Takaran topping & kebersihan chiller..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Action Plan / Keterangan</label>
+            <input id="vis-plan" type="text" value="${item ? escapeHtml(item.actionPlan || '') : ''}" placeholder="Tindak lanjut briefing crew..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold cursor-pointer">Simpan Visit</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveVisit(e, editId) {
+      e.preventDefault();
+      const date = document.getElementById('vis-date').value;
+      const outlet = document.getElementById('vis-outlet').value;
+      const score = Number(document.getElementById('vis-score').value || 0);
+      const findings = document.getElementById('vis-find').value.trim();
+      const actionPlan = document.getElementById('vis-plan').value.trim();
+      const month = getMonthFromDateStr(date) || globalMonthFilter;
+
+      if (editId) {
+        const item = appData.visitOutlet.find(x => x.id === editId);
+        if (item) Object.assign(item, { date, month, outlet, score, findings, actionPlan });
+      } else {
+        appData.visitOutlet.push({ id: 'vis_' + Date.now(), date, month, outlet, score, findings, actionPlan });
+      }
+      saveData();
+      closeModal();
+      showToast('Log visit outlet disimpan.');
+      renderCurrentModule();
+    }
+
+    function deleteVisit(id) {
+      appData.visitOutlet = appData.visitOutlet.filter(x => x.id !== id);
+      saveData();
+      showToast('Log visit dihapus.');
+      renderCurrentModule();
+    }
+
+    // =========================================================================
+    // 11. MODUL 6: JADWAL REFRESH TRAINING
+    // =========================================================================
+    function renderRefreshModule(container) {
+      const filtered = appData.refreshTraining.filter(r =>
+        matchesGlobalFilters({
+          text: `${r.topic} ${r.target} ${r.note}`,
+          date: r.date,
+          month: r.month || globalMonthFilter
+        })
+      );
+
+      container.innerHTML = `
+        <div class="animate-fade-in space-y-6">
+          <div class="exo-card p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base text-[#2a093b]">Jadwal Refresh Training (${escapeHtml(globalMonthFilter)})</h3>
+              <p class="text-xs text-slate-500">Program penyegaran SOP produk, hospitality, dan standar operasional kasir</p>
+            </div>
+            <button onclick="openRefreshModal()" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              + Jadwal Refresh
+            </button>
+          </div>
+
+          <div class="exo-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                    <th class="py-3 px-4">Tanggal</th>
+                    <th class="py-3 px-4">Topik Refresh Training</th>
+                    <th class="py-3 px-4">Target Peserta / Outlet</th>
+                    <th class="py-3 px-4">Status</th>
+                    <th class="py-3 px-4">Keterangan</th>
+                    <th class="py-3 px-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs">
+                  ${filtered.length === 0 ? `
+                    <tr><td colspan="6" class="py-10 text-center text-slate-400">Belum ada jadwal refresh training untuk bulan <strong>${escapeHtml(globalMonthFilter)}</strong>.</td></tr>
+                  ` : filtered.map(r => `
+                    <tr class="hover:bg-purple-50/40">
+                      <td class="py-3 px-4 font-medium text-slate-600">${escapeHtml(r.date || '-')}</td>
+                      <td class="py-3 px-4 font-bold text-[#2a093b]">${escapeHtml(r.topic)}</td>
+                      <td class="py-3 px-4 text-slate-700">${escapeHtml(r.target || '-')}</td>
+                      <td class="py-3 px-4">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-[#43135A]">${escapeHtml(r.status || 'Terjadwal')}</span>
+                      </td>
+                      <td class="py-3 px-4 text-slate-600">${escapeHtml(r.note || '-')}</td>
+                      <td class="py-3 px-4 text-right whitespace-nowrap">
+                        <button onclick="openRefreshModal('${escapeHtml(r.id)}')" class="p-1.5 text-[#43135A] hover:bg-purple-100 rounded-lg cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                        <button onclick="deleteRefresh('${escapeHtml(r.id)}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openRefreshModal(editId = '') {
+      const item = editId ? appData.refreshTraining.find(x => x.id === editId) : null;
+      openModal(`
+        <div class="exo-gradient px-6 py-4 text-white flex items-center justify-between">
+          <h3 class="font-bold text-base">${item ? 'Edit Refresh Training' : 'Tambah Jadwal Refresh Training'}</h3>
+          <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form onsubmit="saveRefresh(event, '${escapeHtml(editId)}')" class="p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal *</label>
+              <input id="ref-date" type="date" required value="${item ? escapeHtml(item.date) : globalDateFilter}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Status</label>
+              <select id="ref-status" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+                <option value="Terjadwal" ${!item || item.status === 'Terjadwal' ? 'selected' : ''}>Terjadwal</option>
+                <option value="Selesai" ${item && item.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Topik Refresh Training *</label>
+            <input id="ref-topic" type="text" required value="${item ? escapeHtml(item.topic) : ''}" placeholder="Contoh: SOP Takaran Es Teler Sultan & Menu Baru" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Target Peserta / Outlet *</label>
+            <input id="ref-target" type="text" required value="${item ? escapeHtml(item.target) : ''}" placeholder="Contoh: Seluruh Crew Region South East" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan</label>
+            <input id="ref-note" type="text" value="${item ? escapeHtml(item.note || '') : ''}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold cursor-pointer">Simpan</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveRefresh(e, editId) {
+      e.preventDefault();
+      const date = document.getElementById('ref-date').value;
+      const status = document.getElementById('ref-status').value;
+      const topic = document.getElementById('ref-topic').value.trim();
+      const target = document.getElementById('ref-target').value.trim();
+      const note = document.getElementById('ref-note').value.trim();
+      const month = getMonthFromDateStr(date) || globalMonthFilter;
+
+      if (editId) {
+        const item = appData.refreshTraining.find(x => x.id === editId);
+        if (item) Object.assign(item, { date, month, status, topic, target, note });
+      } else {
+        appData.refreshTraining.push({ id: 'ref_' + Date.now(), date, month, status, topic, target, note });
+      }
+      saveData();
+      closeModal();
+      showToast('Jadwal refresh training disimpan.');
+      renderCurrentModule();
+    }
+
+    function deleteRefresh(id) {
+      appData.refreshTraining = appData.refreshTraining.filter(x => x.id !== id);
+      saveData();
+      showToast('Jadwal refresh dihapus.');
+      renderCurrentModule();
+    }
+
+    // =========================================================================
+    // 12. MODUL 7: MEETING & NOTULENSI
+    // =========================================================================
+    function renderMeetingModule(container) {
+      const filtered = appData.meetings.filter(m =>
+        matchesGlobalFilters({
+          text: `${m.title} ${m.participants} ${m.notes}`,
+          date: m.date,
+          month: m.month || globalMonthFilter
+        })
+      );
+
+      container.innerHTML = `
+        <div class="animate-fade-in space-y-6">
+          <div class="exo-card p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base text-[#2a093b]">Meeting & Notulensi (${escapeHtml(globalMonthFilter)})</h3>
+              <p class="text-xs text-slate-500">Dokumentasi rapat koordinasi trainer, area leader, HRD, dan tindak lanjut</p>
+            </div>
+            <button onclick="openMeetingModal()" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              + Tambah Notulensi
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${filtered.length === 0 ? `
+              <div class="exo-card p-10 col-span-full text-center text-xs text-slate-400">Belum ada notulensi meeting untuk bulan <strong>${escapeHtml(globalMonthFilter)}</strong>.</div>
+            ` : filtered.map(m => `
+              <div class="exo-card p-5 space-y-2.5">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <span class="text-[11px] font-bold text-[#43135A] bg-purple-100 px-2.5 py-0.5 rounded-full">${escapeHtml(m.date || '-')}</span>
+                    <h4 class="font-extrabold text-sm text-[#2a093b] mt-1.5">${escapeHtml(m.title)}</h4>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    <button onclick="openMeetingModal('${escapeHtml(m.id)}')" class="p-1.5 text-[#43135A] hover:bg-purple-50 rounded-lg cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                    <button onclick="deleteMeeting('${escapeHtml(m.id)}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-500"><strong>Peserta:</strong> ${escapeHtml(m.participants || '-')}</p>
+                <div class="p-3 rounded-xl bg-[#faf6fc] border border-purple-100 text-xs text-slate-700 whitespace-pre-line">${escapeHtml(m.notes || '-')}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openMeetingModal(editId = '') {
+      const item = editId ? appData.meetings.find(x => x.id === editId) : null;
+      openModal(`
+        <div class="exo-gradient px-6 py-4 text-white flex items-center justify-between">
+          <h3 class="font-bold text-base">${item ? 'Edit Notulensi Meeting' : 'Tambah Notulensi Meeting'}</h3>
+          <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form onsubmit="saveMeeting(event, '${escapeHtml(editId)}')" class="p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Meeting *</label>
+              <input id="mtg-date" type="date" required value="${item ? escapeHtml(item.date) : globalDateFilter}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Peserta Meeting *</label>
+              <input id="mtg-part" type="text" required value="${item ? escapeHtml(item.participants) : ''}" placeholder="Trainer, Area Leader, HRD..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Agenda / Topik Meeting *</label>
+            <input id="mtg-title" type="text" required value="${item ? escapeHtml(item.title) : ''}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Hasil & Keputusan Meeting *</label>
+            <textarea id="mtg-notes" rows="4" required class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">${item ? escapeHtml(item.notes) : ''}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold cursor-pointer">Simpan Notulensi</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveMeeting(e, editId) {
+      e.preventDefault();
+      const date = document.getElementById('mtg-date').value;
+      const participants = document.getElementById('mtg-part').value.trim();
+      const title = document.getElementById('mtg-title').value.trim();
+      const notes = document.getElementById('mtg-notes').value.trim();
+      const month = getMonthFromDateStr(date) || globalMonthFilter;
+
+      if (editId) {
+        const item = appData.meetings.find(x => x.id === editId);
+        if (item) Object.assign(item, { date, month, participants, title, notes });
+      } else {
+        appData.meetings.push({ id: 'mtg_' + Date.now(), date, month, participants, title, notes });
+      }
+      saveData();
+      closeModal();
+      showToast('Notulensi meeting disimpan.');
+      renderCurrentModule();
+    }
+
+    function deleteMeeting(id) {
+      appData.meetings = appData.meetings.filter(x => x.id !== id);
+      saveData();
+      showToast('Notulensi meeting dihapus.');
+      renderCurrentModule();
+    }
+
+    // =========================================================================
+    // 13. MODUL 8: DAY-TO-DAY KEGIATAN TRAINER
+    // =========================================================================
+    function renderDayToDayModule(container) {
+      const filtered = appData.dayToDay.filter(t =>
+        matchesGlobalFilters({
+          text: `${t.task} ${t.priority} ${t.note}`,
+          date: t.date,
+          month: t.month || globalMonthFilter
+        })
+      );
+
+      container.innerHTML = `
+        <div class="animate-fade-in space-y-6">
+          <div class="exo-card p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base text-[#2a093b]">Day-to-Day Kegiatan Trainer (${escapeHtml(globalMonthFilter)})</h3>
+              <p class="text-xs text-slate-500">Checklist aktivitas harian trainer, prioritas pekerjaan, dan laporan progres harian</p>
+            </div>
+            <button onclick="openTaskModal()" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              + Tambah Tugas Harian
+            </button>
+          </div>
+
+          <div class="exo-card divide-y divide-slate-100">
+            ${filtered.length === 0 ? `
+              <div class="p-10 text-center text-xs text-slate-400">Belum ada tugas harian tercatat pada bulan <strong>${escapeHtml(globalMonthFilter)}</strong>.</div>
+            ` : filtered.map(t => `
+              <div class="p-4 flex flex-wrap items-center justify-between gap-3 hover:bg-purple-50/40">
+                <div class="flex items-start gap-3 flex-1 min-w-[240px]">
+                  <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTaskDone('${escapeHtml(t.id)}')" class="mt-1 w-4 h-4 accent-[#43135A] cursor-pointer" />
+                  <div>
+                    <p class="text-xs font-bold ${t.done ? 'line-through text-slate-400' : 'text-[#2a093b]'}">${escapeHtml(t.task)}</p>
+                    <div class="flex flex-wrap items-center gap-2 mt-1">
+                      <span class="text-[11px] text-slate-500">${escapeHtml(t.date || '-')}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                        t.priority === 'High' ? 'bg-rose-100 text-rose-700' : 'bg-purple-100 text-[#43135A]'
+                      }">${escapeHtml(t.priority || 'Normal')}</span>
+                      ${t.note ? `<span class="text-[11px] text-slate-500">• ${escapeHtml(t.note)}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button onclick="openTaskModal('${escapeHtml(t.id)}')" class="p-1.5 text-[#43135A] hover:bg-purple-100 rounded-lg cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                  <button onclick="deleteTask('${escapeHtml(t.id)}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openTaskModal(editId = '') {
+      const item = editId ? appData.dayToDay.find(x => x.id === editId) : null;
+      openModal(`
+        <div class="exo-gradient px-6 py-4 text-white flex items-center justify-between">
+          <h3 class="font-bold text-base">${item ? 'Edit Kegiatan Harian' : 'Tambah Kegiatan Harian Trainer'}</h3>
+          <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form onsubmit="saveTask(event, '${escapeHtml(editId)}')" class="p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal *</label>
+              <input id="tsk-date" type="date" required value="${item ? escapeHtml(item.date) : globalDateFilter}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Prioritas</label>
+              <select id="tsk-prio" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+                <option value="Normal" ${!item || item.priority === 'Normal' ? 'selected' : ''}>Normal</option>
+                <option value="High" ${item && item.priority === 'High' ? 'selected' : ''}>High (Mendesak)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Kegiatan *</label>
+            <input id="tsk-name" type="text" required value="${item ? escapeHtml(item.task) : ''}" placeholder="Contoh: Rekap selisih Exocore minggu ke-1..." class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan</label>
+            <input id="tsk-note" type="text" value="${item ? escapeHtml(item.note || '') : ''}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold cursor-pointer">Simpan Tugas</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveTask(e, editId) {
+      e.preventDefault();
+      const date = document.getElementById('tsk-date').value;
+      const priority = document.getElementById('tsk-prio').value;
+      const task = document.getElementById('tsk-name').value.trim();
+      const note = document.getElementById('tsk-note').value.trim();
+      const month = getMonthFromDateStr(date) || globalMonthFilter;
+
+      if (editId) {
+        const item = appData.dayToDay.find(x => x.id === editId);
+        if (item) Object.assign(item, { date, month, priority, task, note });
+      } else {
+        appData.dayToDay.push({ id: 'tsk_' + Date.now(), date, month, priority, task, note, done: false });
+      }
+      saveData();
+      closeModal();
+      showToast('Kegiatan harian disimpan.');
+      renderCurrentModule();
+    }
+
+    function toggleTaskDone(id) {
+      const item = appData.dayToDay.find(x => x.id === id);
+      if (item) { item.done = !item.done; saveData(); renderCurrentModule(); }
+    }
+
+    function deleteTask(id) {
+      appData.dayToDay = appData.dayToDay.filter(x => x.id !== id);
+      saveData();
+      showToast('Tugas harian dihapus.');
+      renderCurrentModule();
+    }
+
+    // =========================================================================
+    // 14. MODUL 9: KPI OJT (PROBATION)
+    // =========================================================================
+    function renderKpiOjtModule(container) {
+      const filtered = appData.kpiOjt.filter(k =>
+        matchesGlobalFilters({ text: `${k.name} ${k.outlet} ${k.note}`, outlet: k.outlet })
+      );
+
+      container.innerHTML = `
+        <div class="animate-fade-in space-y-6">
+          <div class="exo-card p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base text-[#2a093b]">Penilaian KPI OJT (Probation)</h3>
+              <p class="text-xs text-slate-500">Bobot otomatis: Kehadiran (25%) + Pengetahuan Produk/SOP (35%) + Kecepatan & Sikap Kerja (40%)</p>
+            </div>
+            <button onclick="openKpiOjtModal()" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              + Input Nilai KPI OJT
+            </button>
+          </div>
+
+          <div class="exo-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                    <th class="py-3 px-4">Nama Peserta OJT</th>
+                    <th class="py-3 px-4">Outlet</th>
+                    <th class="py-3 px-4 text-center">Kehadiran (25%)</th>
+                    <th class="py-3 px-4 text-center">Produk & SOP (35%)</th>
+                    <th class="py-3 px-4 text-center">Kecepatan & Sikap (40%)</th>
+                    <th class="py-3 px-4 text-center">Skor Akhir</th>
+                    <th class="py-3 px-4">Rekomendasi</th>
+                    <th class="py-3 px-4">Keterangan</th>
+                    <th class="py-3 px-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs">
+                  ${filtered.length === 0 ? `
+                    <tr><td colspan="9" class="py-10 text-center text-slate-400">Belum ada penilaian KPI OJT. Klik <strong>+ Input Nilai KPI OJT</strong> untuk menambahkan.</td></tr>
+                  ` : filtered.map(k => {
+                    const total = Math.round((Number(k.attendance) * 0.25) + (Number(k.product) * 0.35) + (Number(k.attitude) * 0.40));
+                    const lulus = total >= 75;
+                    return `
+                      <tr class="hover:bg-purple-50/40">
+                        <td class="py-3 px-4 font-bold text-[#2a093b]">${escapeHtml(k.name)}</td>
+                        <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md bg-purple-100 text-[#43135A] font-bold text-[11px]">${escapeHtml(k.outlet || '-')}</span></td>
+                        <td class="py-3 px-4 text-center">${Number(k.attendance)}</td>
+                        <td class="py-3 px-4 text-center">${Number(k.product)}</td>
+                        <td class="py-3 px-4 text-center">${Number(k.attitude)}</td>
+                        <td class="py-3 px-4 text-center font-black text-sm text-[#43135A]">${total}</td>
+                        <td class="py-3 px-4">
+                          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${lulus ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
+                            ${lulus ? 'Lulus Probation' : 'Perlu Evaluasi'}
+                          </span>
+                        </td>
+                        <td class="py-3 px-4 text-slate-600">${escapeHtml(k.note || '-')}</td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                          <button onclick="openKpiOjtModal('${escapeHtml(k.id)}')" class="p-1.5 text-[#43135A] hover:bg-purple-100 rounded-lg cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                          <button onclick="deleteKpiOjt('${escapeHtml(k.id)}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openKpiOjtModal(editId = '') {
+      const item = editId ? appData.kpiOjt.find(x => x.id === editId) : null;
+      openModal(`
+        <div class="exo-gradient px-6 py-4 text-white flex items-center justify-between">
+          <h3 class="font-bold text-base">${item ? 'Edit Nilai KPI OJT' : 'Input Nilai KPI OJT (Probation)'}</h3>
+          <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form onsubmit="saveKpiOjt(event, '${escapeHtml(editId)}')" class="p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Peserta OJT *</label>
+              <input id="ko-name" type="text" required list="ojt-datalist" value="${item ? escapeHtml(item.name) : ''}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+              <datalist id="ojt-datalist">
+                ${appData.ojtList.map(o => `<option value="${escapeHtml(o.name)}"></option>`).join('')}
+              </datalist>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kode Outlet</label>
+              <select id="ko-outlet" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+                <option value="">-- Pilih Outlet --</option>
+                ${BALI_OUTLETS.map(o => `<option value="${escapeHtml(o.code)}" ${item && item.outlet === o.code ? 'selected' : ''}>${escapeHtml(o.code)} — ${escapeHtml(o.name)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kehadiran (25%)</label>
+              <input id="ko-att" type="number" min="0" max="100" required value="${item ? Number(item.attendance) : 85}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Produk & SOP (35%)</label>
+              <input id="ko-prod" type="number" min="0" max="100" required value="${item ? Number(item.product) : 85}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kecepatan & Sikap (40%)</label>
+              <input id="ko-attd" type="number" min="0" max="100" required value="${item ? Number(item.attitude) : 85}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Evaluasi</label>
+            <input id="ko-note" type="text" value="${item ? escapeHtml(item.note || '') : ''}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold cursor-pointer">Simpan Nilai</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveKpiOjt(e, editId) {
+      e.preventDefault();
+      const name = document.getElementById('ko-name').value.trim();
+      const outlet = document.getElementById('ko-outlet').value;
+      const attendance = Number(document.getElementById('ko-att').value || 0);
+      const product = Number(document.getElementById('ko-prod').value || 0);
+      const attitude = Number(document.getElementById('ko-attd').value || 0);
+      const note = document.getElementById('ko-note').value.trim();
+
+      if (editId) {
+        const item = appData.kpiOjt.find(x => x.id === editId);
+        if (item) Object.assign(item, { name, outlet, attendance, product, attitude, note });
+      } else {
+        appData.kpiOjt.push({ id: 'ko_' + Date.now(), name, outlet, attendance, product, attitude, note });
+      }
+      saveData();
+      closeModal();
+      showToast(`KPI OJT ${name} disimpan.`);
+      renderCurrentModule();
+    }
+
+    function deleteKpiOjt(id) {
+      appData.kpiOjt = appData.kpiOjt.filter(x => x.id !== id);
+      saveData();
+      showToast('Data KPI OJT dihapus.');
+      renderCurrentModule();
+    }
+
+    // =========================================================================
+    // 15. MODUL 10: KPI CREWSTORE (TERINTEGRASI SELISIH EXOCORE)
+    // =========================================================================
+    function renderKpiCrewModule(container) {
+      const filtered = appData.kpiCrewstore.filter(c =>
+        matchesGlobalFilters({ text: `${c.name} ${c.outlet} ${c.note}`, outlet: c.outlet })
+      );
+
+      container.innerHTML = `
+        <div class="animate-fade-in space-y-6">
+          <div class="exo-card p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-base text-[#2a093b]">Penilaian KPI Crewstore</h3>
+              <p class="text-xs text-slate-500">Akurasi Exocore dihitung otomatis dari Modul 1 (100 - 10 poin per kasus salah input)</p>
+            </div>
+            <button onclick="openKpiCrewModal()" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              + Input KPI Crewstore
+            </button>
+          </div>
+
+          <div class="exo-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 text-[11px] font-bold uppercase text-slate-500 border-b border-slate-200">
+                    <th class="py-3 px-4">Nama Crewstore</th>
+                    <th class="py-3 px-4">Outlet</th>
+                    <th class="py-3 px-4 text-center">Akurasi Exocore (30%)</th>
+                    <th class="py-3 px-4 text-center">SOP & Resep (30%)</th>
+                    <th class="py-3 px-4 text-center">Hospitality (20%)</th>
+                    <th class="py-3 px-4 text-center">Cleanliness (20%)</th>
+                    <th class="py-3 px-4 text-center">Skor KPI</th>
+                    <th class="py-3 px-4">Keterangan</th>
+                    <th class="py-3 px-4 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-xs">
+                  ${filtered.length === 0 ? `
+                    <tr><td colspan="9" class="py-10 text-center text-slate-400">Belum ada data KPI Crewstore. Klik <strong>+ Input KPI Crewstore</strong> untuk menambahkan.</td></tr>
+                  ` : filtered.map(c => {
+                    const errors = appData.exocoreCases.filter(e => e.name.toLowerCase() === c.name.toLowerCase()).length;
+                    const exoScore = Math.max(0, 100 - (errors * 10));
+                    const total = Math.round((exoScore * 0.30) + (Number(c.sop) * 0.30) + (Number(c.hospitality) * 0.20) + (Number(c.cleanliness) * 0.20));
+                    return `
+                      <tr class="hover:bg-purple-50/40">
+                        <td class="py-3 px-4 font-bold text-[#2a093b]">${escapeHtml(c.name)}</td>
+                        <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-md bg-purple-100 text-[#43135A] font-bold text-[11px]">${escapeHtml(c.outlet || '-')}</span></td>
+                        <td class="py-3 px-4 text-center font-semibold">${exoScore} <span class="text-[10px] text-slate-400">(${errors}x)</span></td>
+                        <td class="py-3 px-4 text-center">${Number(c.sop)}</td>
+                        <td class="py-3 px-4 text-center">${Number(c.hospitality)}</td>
+                        <td class="py-3 px-4 text-center">${Number(c.cleanliness)}</td>
+                        <td class="py-3 px-4 text-center font-black text-sm text-[#43135A]">${total}</td>
+                        <td class="py-3 px-4 text-slate-600">${escapeHtml(c.note || '-')}</td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                          <button onclick="openKpiCrewModal('${escapeHtml(c.id)}')" class="p-1.5 text-[#43135A] hover:bg-purple-100 rounded-lg cursor-pointer"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                          <button onclick="deleteKpiCrew('${escapeHtml(c.id)}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openKpiCrewModal(editId = '') {
+      const item = editId ? appData.kpiCrewstore.find(x => x.id === editId) : null;
+      openModal(`
+        <div class="exo-gradient px-6 py-4 text-white flex items-center justify-between">
+          <h3 class="font-bold text-base">${item ? 'Edit KPI Crewstore' : 'Input Penilaian KPI Crewstore'}</h3>
+          <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <form onsubmit="saveKpiCrew(event, '${escapeHtml(editId)}')" class="p-6 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Crewstore *</label>
+              <input id="kc-name" type="text" required value="${item ? escapeHtml(item.name) : ''}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kode Outlet</label>
+              <select id="kc-outlet" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl">
+                <option value="">-- Pilih Outlet --</option>
+                ${BALI_OUTLETS.map(o => `<option value="${escapeHtml(o.code)}" ${item && item.outlet === o.code ? 'selected' : ''}>${escapeHtml(o.code)} — ${escapeHtml(o.name)}</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">SOP & Resep (30%)</label>
+              <input id="kc-sop" type="number" min="0" max="100" required value="${item ? Number(item.sop) : 90}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Hospitality (20%)</label>
+              <input id="kc-hosp" type="number" min="0" max="100" required value="${item ? Number(item.hospitality) : 90}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Cleanliness (20%)</label>
+              <input id="kc-clean" type="number" min="0" max="100" required value="${item ? Number(item.cleanliness) : 90}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan</label>
+            <input id="kc-note" type="text" value="${item ? escapeHtml(item.note || '') : ''}" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+          </div>
+          <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+            <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+            <button type="submit" class="px-4 py-2 rounded-xl exo-gradient text-white text-xs font-bold cursor-pointer">Simpan KPI</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function saveKpiCrew(e, editId) {
+      e.preventDefault();
+      const name = document.getElementById('kc-name').value.trim();
+      const outlet = document.getElementById('kc-outlet').value;
+      const sop = Number(document.getElementById('kc-sop').value || 0);
+      const hospitality = Number(document.getElementById('kc-hosp').value || 0);
+      const cleanliness = Number(document.getElementById('kc-clean').value || 0);
+      const note = document.getElementById('kc-note').value.trim();
+
+      if (editId) {
+        const item = appData.kpiCrewstore.find(x => x.id === editId);
+        if (item) Object.assign(item, { name, outlet, sop, hospitality, cleanliness, note });
+      } else {
+        appData.kpiCrewstore.push({ id: 'kc_' + Date.now(), name, outlet, sop, hospitality, cleanliness, note });
+      }
+      saveData();
+      closeModal();
+      showToast(`KPI Crewstore ${name} disimpan.`);
+      renderCurrentModule();
+    }
+
+    function deleteKpiCrew(id) {
+      appData.kpiCrewstore = appData.kpiCrewstore.filter(x => x.id !== id);
+      saveData();
+      showToast('Data KPI Crewstore dihapus.');
+      renderCurrentModule();
+    }
+
+    // =========================================================================
+    // 16. IMPORT / EXPORT EXCEL & RESET DATA
+    // =========================================================================
+    function openExcelHubModal() {
+      openModal(`
+        <div class="exo-gradient px-6 py-4 text-white flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="file-spreadsheet" class="w-5 h-5 text-emerald-300"></i>
+            <h3 class="font-bold text-base">Import & Export Excel (.xlsx)</h3>
+          </div>
+          <button onclick="closeModal()" class="p-1 rounded-lg hover:bg-white/15 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-6 space-y-5 text-xs">
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2">
+            <p class="font-bold text-emerald-900">1. Export Seluruh Data Dashboard ke Excel</p>
+            <p class="text-emerald-700">Unduh semua 10 modul ke dalam satu file Excel multi-sheet siap arsip atau dibagikan.</p>
+            <button onclick="exportAllToExcel()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold cursor-pointer">
+              Download Rekap Lengkap (.xlsx)
+            </button>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#faf6fc] border border-purple-200 space-y-3">
+            <p class="font-bold text-[#43135A]">2. Import Data dari File Excel (.xlsx / .csv)</p>
+            <p class="text-slate-600">Pilih target modul, lalu unggah file Excel Anda:</p>
+            <select id="import-target" class="w-full px-3 py-2 border border-purple-200 rounded-xl bg-white font-semibold">
+              <option value="ojt">Modul 2 — Data Karyawan OJT (Kolom: Nama, Outlet, Join, Talenta, Status)</option>
+              <option value="exocore">Modul 1 — Selisih Kasir Exocore (Kolom: Nama, Outlet, Tanggal, Kesalahan, Nominal)</option>
+              <option value="checklist">Modul 3 — Daily Checklist (Kolom: Outlet, Bulan, Status, Reason)</option>
+            </select>
+            <input type="file" accept=".xlsx,.xls,.csv" onchange="handleExcelImport(event)" class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#43135A] file:text-white hover:file:opacity-90 cursor-pointer" />
+          </div>
+        </div>
+      `);
+    }
+
+    function exportAllToExcel() {
+      if (!window.XLSX) {
+        showToast('Library Excel belum termuat.');
+        return;
+      }
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(BALI_OUTLETS), 'Master_Outlet');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(appData.exocoreCases), 'Selisih_Exocore');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(appData.ojtList), 'Karyawan_OJT');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(appData.scheduleTrainer), 'Schedule_Trainer');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(appData.visitOutlet), 'Visit_Outlet');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(appData.refreshTraining), 'Refresh_Training');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(appData.meetings), 'Meeting_Notulensi');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(appData.dayToDay), 'Day_To_Day');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(appData.kpiOjt), 'KPI_OJT');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(appData.kpiCrewstore), 'KPI_Crewstore');
+
+      XLSX.writeFile(wb, `Dashboard_Trainer_Exodrinks_${globalMonthFilter}.xlsx`);
+      showToast('File Excel berhasil diunduh!');
+    }
+
+    function handleExcelImport(e) {
+      const file = e.target.files[0];
+      const target = document.getElementById('import-target').value;
+      if (!file || !window.XLSX) return;
+
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        try {
+          const wb = XLSX.read(evt.target.result, { type: 'binary' });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+
+          let imported = 0;
+          rows.forEach(r => {
+            const keys = Object.keys(r);
+            const getCol = (names) => {
+              const found = keys.find(k => names.some(n => k.toLowerCase().includes(n)));
+              return found ? String(r[found]).trim() : '';
+            };
+
+            if (target === 'ojt') {
+              const name = getCol(['nama', 'name']);
+              if (name && name.toLowerCase() !== 'nama') {
+                appData.ojtList.push({
+                  id: 'ojt_' + Date.now() + Math.random().toString(36).slice(2, 5),
+                  name,
+                  outlet: getCol(['outlet', 'kode']).toUpperCase(),
+                  joinDate: getCol(['join', 'tanggal']),
+                  month: globalMonthFilter,
+                  talenta: getCol(['talenta']) || 'Done',
+                  status: getCol(['status']).toLowerCase() === 'out' ? 'Out' : 'Aktif',
+                  note: getCol(['keterangan', 'note'])
+                });
+                imported++;
+              }
+            } else if (target === 'exocore') {
+              const name = getCol(['nama', 'crew']);
+              if (name) {
+                const outlet = getCol(['outlet', 'kode']).toUpperCase();
+                appData.exocoreCases.push({
+                  id: 'exo_' + Date.now() + Math.random().toString(36).slice(2, 5),
+                  date: getCol(['tanggal', 'date']),
+                  month: globalMonthFilter,
+                  name,
+                  outlet,
+                  region: getOutletInfo(outlet).region,
+                  category: getCol(['kesalahan', 'kategori']) || 'Salah Input Menu / Topping',
+                  amount: Number(getCol(['nominal', 'selisih']) || 0),
+                  status: 'Belum Training',
+                  note: getCol(['keterangan', 'note'])
+                });
+                imported++;
+              }
+            } else if (target === 'checklist') {
+              const outlet = getCol(['outlet', 'kode']).toUpperCase();
+              if (outlet && outlet !== 'OUTLET') {
+                if (!BALI_OUTLETS.some(o => o.code === outlet)) {
+                  BALI_OUTLETS.push({ code: outlet, name: outlet, region: 'South East' });
+                }
+                let rec = appData.dailyChecklist.find(d => d.outlet === outlet);
+                if (!rec) {
+                  rec = { outlet, months: {}, reason: '' };
+                  appData.dailyChecklist.push(rec);
+                }
+                const mRaw = getCol(['bulan', 'month']);
+                const matchedMonth = ALL_MONTHS.find(m => m.toLowerCase() === mRaw.toLowerCase()) || globalMonthFilter;
+                const stRaw = getCol(['menjalankan', 'status']).toUpperCase();
+                if (stRaw === 'YA' || stRaw === 'TIDAK') rec.months[matchedMonth] = stRaw;
+                const rsn = getCol(['reason', 'keterangan']);
+                if (rsn) rec.reason = rsn;
+                imported++;
+              }
+            }
+          });
+
+          saveData();
+          populateGlobalOutletDropdown();
+          closeModal();
+          showToast(`Berhasil mengimpor ${imported} baris data dari Excel!`);
+          renderCurrentModule();
+        } catch (err) {
+          showToast('Format file Excel tidak valid.');
+        }
+      };
+      reader.readAsBinaryString(file);
+    }
+
+    function confirmClearAllData() {
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex items-center gap-3 text-rose-600">
+            <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+            <h3 class="font-extrabold text-base">Kosongkan Semua Data Dashboard?</h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Tindakan ini akan menghapus seluruh data outlet, karyawan, selisih kasir, jadwal, dan KPI yang tersimpan di browser ini. Pastikan Anda sudah melakukan Export Excel jika diperlukan.
+          </p>
+          <div class="flex justify-end gap-2 pt-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 cursor-pointer">Batal</button>
+            <button onclick="executeClearAllData()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">Ya, Kosongkan Semua</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function executeClearAllData() {
+      BALI_OUTLETS.length = 0;
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      localStorage.removeItem(STORAGE_KEY);
+      populateGlobalOutletDropdown();
+      closeModal();
+      showToast('Seluruh data berhasil dikosongkan.');
+      renderCurrentModule();
+    }
+
+    // =========================================================================
+    // 17. INISIALISASI SAAT HALAMAN DIMUAT
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        populateGlobalOutletDropdown();
+        renderSidebar();
+        selectModule(0);
+        updateLiveClock();
+        setInterval(updateLiveClock, 1000);
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
